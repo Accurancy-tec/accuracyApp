@@ -101,6 +101,12 @@
         <activity
             android:name=".activities.RouletteActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.CoursesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.TrailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -30,7 +30,7 @@ import com.google.android.material.card.MaterialCardView;
 
 /**
  * Main screen: a floating bar with four fixed tabs (home, wallets, Aportes, history) and a round
- * "+" button whose menu opens the profile, the account report and the tutorial.
+ * "+" button whose menu opens the profile, the video courses and the account report.
  */
 public class MainPageActivity extends AppCompatActivity {
 
@@ -168,13 +168,13 @@ public class MainPageActivity extends AppCompatActivity {
         });
         moreMenuScrim.setOnClickListener(v -> closeMoreMenu());
         findViewById(R.id.moreProfile).setOnClickListener(v -> showSection(R.id.nav_profile));
+        findViewById(R.id.moreCourses).setOnClickListener(v -> {
+            closeMoreMenu();
+            startActivity(new Intent(this, CoursesActivity.class));
+        });
         findViewById(R.id.moreReport).setOnClickListener(v -> {
             closeMoreMenu();
             startActivity(new Intent(this, ReportActivity.class));
-        });
-        findViewById(R.id.moreTutorial).setOnClickListener(v -> {
-            closeMoreMenu();
-            TutorialTour.iniciar(this, false);
         });
     }
 

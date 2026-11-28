@@ -23,6 +23,7 @@ import com.example.accurancymobileapp.response.ReportResponse;
 import com.example.accurancymobileapp.response.TermsStatusResponse;
 import com.example.accurancymobileapp.response.RespostaSimples;
 import com.example.accurancymobileapp.response.RouletteResponse;
+import com.example.accurancymobileapp.response.CoursesResponse;
 import com.example.accurancymobileapp.response.ResumoPatrimonioResponse;
 import com.example.accurancymobileapp.response.SessionsResponse;
 import com.example.accurancymobileapp.response.StockHistoryResponse;
@@ -340,4 +341,25 @@ public interface ApiService {
     /** General balance and the totals of the user's spins. */
     @GET("carteiras/roleta")
     Call<RouletteResponse> rouletteStats();
+
+    /** Video trails of the site (the same courses, progress and quiz). */
+    @GET("cursos/trilhas")
+    Call<CoursesResponse> courseTrails();
+
+    @GET("cursos/atividades")
+    Call<CoursesResponse> trailLessons(@Query("id_trilha") int trailId);
+
+    @GET("cursos/progresso")
+    Call<CoursesResponse> trailProgress(@Query("id_trilha") int trailId);
+
+    /** Body: {id_atividade, percentual_progresso, ultima_posicao_segundos}. */
+    @POST("cursos/salvar-progresso")
+    Call<RespostaSimples> saveLessonProgress(@Body Map<String, Object> body);
+
+    @GET("cursos/quiz")
+    Call<CoursesResponse> trailQuiz(@Query("id_trilha") int trailId);
+
+    /** Body: {question_id, option}. */
+    @POST("cursos/responder-quiz")
+    Call<CoursesResponse.QuizAnswer> answerQuiz(@Body Map<String, Object> body);
 }

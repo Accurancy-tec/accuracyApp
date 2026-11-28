@@ -76,6 +76,26 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/moreCourses"
+                style="@style/MaisMenuLinha">
+
+                <ImageView
+                    style="@style/MaisMenuIcone"
+                    android:src="@drawable/ic_courses" />
+
+                <LinearLayout style="@style/MaisMenuTextos">
+
+                    <TextView
+                        style="@style/MaisMenuTitulo"
+                        android:text="Cursos" />
+
+                    <TextView
+                        style="@style/MaisMenuDetalhe"
+                        android:text="Trilhas em vídeo e quizzes, as mesmas do site" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/moreReport"
                 style="@style/MaisMenuLinha">
 
@@ -92,26 +112,6 @@
                     <TextView
                         style="@style/MaisMenuDetalhe"
                         android:text="Resultado, distribuição e a análise do assistente" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/moreTutorial"
-                style="@style/MaisMenuLinha">
-
-                <ImageView
-                    style="@style/MaisMenuIcone"
-                    android:src="@drawable/ic_tutorial" />
-
-                <LinearLayout style="@style/MaisMenuTextos">
-
-                    <TextView
-                        style="@style/MaisMenuTitulo"
-                        android:text="Tutorial" />
-
-                    <TextView
-                        style="@style/MaisMenuDetalhe"
-                        android:text="Um tour guiado pelas telas do app" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -135,10 +135,10 @@
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="74dp"
             android:layout_weight="1"
             app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="34dp"
+            app:cardCornerRadius="37dp"
             app:cardElevation="6dp"
             app:strokeColor="@color/borda"
             app:strokeWidth="1dp">
@@ -147,14 +147,16 @@
                 android:id="@+id/bottomNavigation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:paddingHorizontal="6dp"
                 android:background="@android:color/transparent"
                 android:minHeight="0dp"
                 app:elevation="0dp"
                 app:itemActiveIndicatorStyle="@style/BarraAbaAtiva"
                 app:itemIconSize="22dp"
                 app:itemIconTint="@color/buttom_nav_colors"
-                app:itemPaddingBottom="6dp"
-                app:itemPaddingTop="6dp"
+                app:itemPaddingBottom="2dp"
+                app:itemPaddingTop="2dp"
                 app:itemTextAppearanceActive="@style/BarraAbaTexto"
                 app:itemTextAppearanceInactive="@style/BarraAbaTexto"
                 app:itemTextColor="@color/buttom_nav_colors"
@@ -165,14 +167,14 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnMore"
-            android:layout_width="68dp"
-            android:layout_height="68dp"
+            android:layout_width="74dp"
+            android:layout_height="74dp"
             android:layout_marginStart="10dp"
             android:clickable="true"
-            android:contentDescription="Mais opções: perfil, relatório e tutorial"
+            android:contentDescription="Mais opções: perfil, cursos e relatório"
             android:focusable="true"
             app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="34dp"
+            app:cardCornerRadius="37dp"
             app:cardElevation="6dp"
             app:strokeColor="@color/borda"
             app:strokeWidth="1dp">
