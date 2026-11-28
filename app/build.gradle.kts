@@ -36,7 +36,7 @@ android {
             buildConfigField(
                 "String",
                 "API_URL",
-                "\"https://accuracyappapi.onrender.com/\""
+                "\"https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi/\""
             )
         }
         debug {
