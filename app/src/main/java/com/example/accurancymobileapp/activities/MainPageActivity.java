@@ -1,13 +1,20 @@
 package com.example.accurancymobileapp.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
-import androidx.fragment.app.Fragment;
+import android.view.Menu;
+import android.view.View;
+import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
 import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.fragments.AportesFragment;
@@ -15,15 +22,26 @@ import com.example.accurancymobileapp.fragments.CriarWalletFragment;
 import com.example.accurancymobileapp.fragments.DashboardFragment;
 import com.example.accurancymobileapp.fragments.HistoricFragment;
 import com.example.accurancymobileapp.fragments.ProfileFragment;
-import com.example.accurancymobileapp.fragments.WalletFragment;
 import com.example.accurancymobileapp.utils.TermsGate;
 import com.example.accurancymobileapp.utils.TutorialPrefs;
 import com.example.accurancymobileapp.utils.TutorialTour;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.card.MaterialCardView;
 
+/**
+ * Main screen: a floating bar with four fixed tabs (home, wallets, Aportes, history) and a round
+ * "+" button whose menu opens the profile, the account report and the tutorial.
+ */
 public class MainPageActivity extends AppCompatActivity {
 
-    BottomNavigationView bottomNavigation;
+    private static final String STATE_SECTION = "section";
+
+    private BottomNavigationView bottomNavigation;
+    private MaterialCardView btnMore;
+    private ImageView imgMore;
+    private View moreMenu, moreMenuScrim;
+    private @IdRes int currentSection = 0;
+    private OnBackPressedCallback backCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,11 +54,19 @@ public class MainPageActivity extends AppCompatActivity {
             return insets;
         });
 
-        inicializarComponente();
-        configurarNavegacao();
+        bottomNavigation = findViewById(R.id.bottomNavigation);
+        // The root already keeps clear of the system bars; the floating bar must not add them again.
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNavigation, (v, insets) -> WindowInsetsCompat.CONSUMED);
+        btnMore = findViewById(R.id.btnMore);
+        imgMore = findViewById(R.id.imgMore);
+        moreMenu = findViewById(R.id.moreMenu);
+        moreMenuScrim = findViewById(R.id.moreMenuScrim);
+        setUpNavigation();
+        setUpMoreMenu();
+        setUpBack();
 
-        if(savedInstanceState == null){
-            bottomNavigation.setSelectedItemId(R.id.nav_home);
+        if (savedInstanceState == null) {
+            showSection(R.id.nav_home);
 
             // The terms come first; then, on the first access after creating the account,
             // the tutorial walks the user through the app.
@@ -53,48 +79,153 @@ public class MainPageActivity extends AppCompatActivity {
                     }, 900L);
                 }
             });
+        } else {
+            currentSection = savedInstanceState.getInt(STATE_SECTION, R.id.nav_home);
+            if (currentSection == R.id.nav_profile) markProfileSelected();
         }
     }
 
-    private void inicializarComponente(){
-        bottomNavigation = findViewById(R.id.bottomNavigation);
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_SECTION, currentSection);
     }
 
-    private void configurarNavegacao(){
-        bottomNavigation.setOnItemSelectedListener(item -> {
-            Fragment fragmentSelecionado;
+    /** Opens one of the four tabs or the profile. Used by the bar, the "+" menu and the tutorial. */
+    public void showSection(@IdRes int section) {
+        closeMoreMenu();
+        if (section == R.id.nav_profile) {
+            if (currentSection != R.id.nav_profile) {
+                currentSection = R.id.nav_profile;
+                replaceFragment(new ProfileFragment());
+            }
+            markProfileSelected();
+            return;
+        }
+        if (currentSection == section) return;
+        if (bottomNavigation.getSelectedItemId() == section) {
+            // Selecting the item the bar already marks would only count as a reselection.
+            openTab(section);
+        } else {
+            bottomNavigation.setSelectedItemId(section);
+        }
+    }
 
-            int itemId = item.getItemId();
+    public @IdRes int currentSection() {
+        return currentSection;
+    }
 
-            if(itemId == R.id.nav_wallet){
-                fragmentSelecionado = new CriarWalletFragment();
-            }
-            else if(itemId == R.id.nav_home){
-                fragmentSelecionado = new DashboardFragment();
-            }
-            else if(itemId == R.id.nav_aporte){
-                fragmentSelecionado = new AportesFragment();
-            }
-            else if(itemId == R.id.nav_historic){
-                fragmentSelecionado = new HistoricFragment();
-            }
-            else if(itemId == R.id.nav_profile){
-                fragmentSelecionado = new ProfileFragment();
-            }
-            else {
-                return false;
-            }
-
-            trocarFragment(fragmentSelecionado);
-            return true;
-
+    private void setUpNavigation() {
+        bottomNavigation.setOnItemSelectedListener(item -> openTab(item.getItemId()));
+        bottomNavigation.setOnItemReselectedListener(item -> {
+            if (currentSection == R.id.nav_profile) openTab(item.getItemId());
         });
     }
 
-    private void trocarFragment(Fragment fragment){
+    private boolean openTab(@IdRes int itemId) {
+        Fragment fragment;
+        if (itemId == R.id.nav_wallet) {
+            fragment = new CriarWalletFragment();
+        } else if (itemId == R.id.nav_home) {
+            fragment = new DashboardFragment();
+        } else if (itemId == R.id.nav_aporte) {
+            fragment = new AportesFragment();
+        } else if (itemId == R.id.nav_historic) {
+            fragment = new HistoricFragment();
+        } else {
+            return false;
+        }
+        closeMoreMenu();
+        setTabsCheckable(true);
+        bottomNavigation.getMenu().findItem(itemId).setChecked(true);
+        imgMore.setColorFilter(ContextCompat.getColor(this, R.color.text_primary));
+        btnMore.setStrokeColor(ContextCompat.getColor(this, R.color.borda));
+        currentSection = itemId;
+        replaceFragment(fragment);
+        return true;
+    }
+
+    /** No tab is highlighted while the profile is open; the "+" button shows where the user is. */
+    private void markProfileSelected() {
+        setTabsCheckable(false);
+        imgMore.setColorFilter(ContextCompat.getColor(this, R.color.link));
+        btnMore.setStrokeColor(ContextCompat.getColor(this, R.color.link));
+    }
+
+    private void setTabsCheckable(boolean checkable) {
+        if (checkable) return;
+        // An exclusive group always keeps one item checked: open it, uncheck all, close it again.
+        Menu menu = bottomNavigation.getMenu();
+        menu.setGroupCheckable(0, true, false);
+        for (int i = 0; i < menu.size(); i++) menu.getItem(i).setChecked(false);
+        menu.setGroupCheckable(0, true, true);
+    }
+
+    private void setUpMoreMenu() {
+        btnMore.setOnClickListener(v -> {
+            if (moreMenu.getVisibility() == View.VISIBLE) closeMoreMenu();
+            else openMoreMenu();
+        });
+        moreMenuScrim.setOnClickListener(v -> closeMoreMenu());
+        findViewById(R.id.moreProfile).setOnClickListener(v -> showSection(R.id.nav_profile));
+        findViewById(R.id.moreReport).setOnClickListener(v -> {
+            closeMoreMenu();
+            startActivity(new Intent(this, ReportActivity.class));
+        });
+        findViewById(R.id.moreTutorial).setOnClickListener(v -> {
+            closeMoreMenu();
+            TutorialTour.iniciar(this, false);
+        });
+    }
+
+    private void openMoreMenu() {
+        moreMenuScrim.setAlpha(0f);
+        moreMenuScrim.setVisibility(View.VISIBLE);
+        moreMenuScrim.animate().alpha(1f).setDuration(180).start();
+        moreMenu.setAlpha(0f);
+        moreMenu.setTranslationY(moreMenu.getResources().getDisplayMetrics().density * 16);
+        moreMenu.setVisibility(View.VISIBLE);
+        moreMenu.animate().alpha(1f).translationY(0f).setDuration(200).start();
+        imgMore.animate().rotation(45f).setDuration(200).start();
+        backCallback.setEnabled(true);
+    }
+
+    private void closeMoreMenu() {
+        if (moreMenu.getVisibility() != View.VISIBLE) return;
+        moreMenuScrim.animate().alpha(0f).setDuration(150)
+                .withEndAction(() -> moreMenuScrim.setVisibility(View.GONE)).start();
+        moreMenu.animate().alpha(0f).setDuration(150)
+                .withEndAction(() -> moreMenu.setVisibility(View.GONE)).start();
+        imgMore.animate().rotation(0f).setDuration(200).start();
+        updateBackCallback();
+    }
+
+    /** Back closes the "+" menu, then leaves the profile for the home tab, then exits. */
+    private void setUpBack() {
+        backCallback = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                if (moreMenu.getVisibility() == View.VISIBLE) {
+                    closeMoreMenu();
+                } else if (currentSection == R.id.nav_profile) {
+                    showSection(R.id.nav_home);
+                }
+                updateBackCallback();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
+    }
+
+    private void updateBackCallback() {
+        if (backCallback == null) return;
+        backCallback.setEnabled(currentSection == R.id.nav_profile);
+    }
+
+    private void replaceFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.frameContent, fragment)
                 .commit();
+        updateBackCallback();
     }
 }
