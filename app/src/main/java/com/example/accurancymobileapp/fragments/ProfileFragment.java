@@ -28,6 +28,7 @@ import androidx.fragment.app.Fragment;
 import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.activities.AjudaActivity;
 import com.example.accurancymobileapp.activities.DevicesActivity;
+import com.example.accurancymobileapp.activities.SoundSettingsActivity;
 import com.example.accurancymobileapp.activities.LoginActivity;
 import com.example.accurancymobileapp.activities.NotificacoesActivity;
 import com.example.accurancymobileapp.model.User;
@@ -118,6 +119,8 @@ public class ProfileFragment extends Fragment {
         view.findViewById(R.id.itemReverTutorial).setOnClickListener(
                 v -> TutorialTour.iniciar(requireActivity(), false));
         view.findViewById(R.id.itemAlterarSenha).setOnClickListener(v -> abrirTrocaSenha());
+        view.findViewById(R.id.itemSons).setOnClickListener(
+                v -> startActivity(new Intent(requireContext(), SoundSettingsActivity.class)));
         view.findViewById(R.id.itemAparelhos).setOnClickListener(
                 v -> startActivity(new Intent(requireContext(), DevicesActivity.class)));
         view.findViewById(R.id.itemSair).setOnClickListener(v -> logoutSession());

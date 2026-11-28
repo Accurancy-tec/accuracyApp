@@ -279,6 +279,29 @@
                         android:importantForAccessibility="no" />
                 </LinearLayout>
 
+                <View style="@style/LinhaOpcaoDivisor" />
+
+                <LinearLayout
+                    android:id="@+id/itemSons"
+                    style="@style/LinhaOpcao">
+
+                    <ImageView
+                        style="@style/LinhaOpcaoIcone"
+                        android:src="@drawable/ic_volume" />
+
+                    <LinearLayout style="@style/LinhaOpcaoTextos">
+
+                        <TextView
+                            style="@style/LinhaOpcaoTitulo"
+                            android:text="Sons" />
+
+                        <TextView
+                            android:id="@+id/txtSonsAtual"
+                            style="@style/LinhaOpcaoDetalhe"
+                            android:text="Roleta e notificações" />
+                    </LinearLayout>
+                </LinearLayout>
+
             </LinearLayout>
 
             <TextView

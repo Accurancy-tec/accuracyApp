@@ -40,6 +40,13 @@ public class RouletteWheelView extends View {
 
     private float rotationDegrees = 0f;
     private ValueAnimator animator;
+    private @Nullable Runnable onPocketPassed;
+    private int lastPocket = -1;
+
+    /** Called each time a new pocket passes under the pointer while spinning (for the tick sound). */
+    public void setOnPocketPassed(@Nullable Runnable listener) {
+        onPocketPassed = listener;
+    }
 
     public RouletteWheelView(Context context) { this(context, null); }
 
@@ -83,6 +90,11 @@ public class RouletteWheelView extends View {
         animator.setInterpolator(new DecelerateInterpolator(2.2f));
         animator.addUpdateListener(a -> {
             rotationDegrees = (float) a.getAnimatedValue();
+            int pocket = (int) Math.floor((rotationDegrees + SEGMENT / 2f) / SEGMENT);
+            if (pocket != lastPocket) {
+                lastPocket = pocket;
+                if (onPocketPassed != null) onPocketPassed.run();
+            }
             invalidate();
         });
         animator.addListener(new AnimatorListenerAdapter() {

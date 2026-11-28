@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/soundsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_deep"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageButton
+            android:id="@+id/btnSoundsBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_btn_icone"
+            android:contentDescription="Voltar"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="Sons"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout style="@style/CartaoOpcoes">
+
+                <LinearLayout
+                    android:id="@+id/rowSoundsEnabled"
+                    style="@style/LinhaOpcao">
+
+                    <ImageView
+                        style="@style/LinhaOpcaoIcone"
+                        android:src="@drawable/ic_volume" />
+
+                    <LinearLayout style="@style/LinhaOpcaoTextos">
+
+                        <TextView
+                            style="@style/LinhaOpcaoTitulo"
+                            android:text="Sons do app" />
+
+                        <TextView
+                            android:id="@+id/tvSoundsEnabled"
+                            style="@style/LinhaOpcaoDetalhe"
+                            android:text="Ligados" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchSoundsEnabled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View style="@style/LinhaOpcaoDivisor" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Volume"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvSoundsVolume"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="70%"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/sliderSoundsVolume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="Volume dos sons do app"
+                        android:stepSize="5"
+                        android:valueFrom="0"
+                        android:valueTo="100"
+                        app:labelBehavior="gone"
+                        app:tickVisible="false" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/Secao"
+                android:text="O que toca" />
+
+            <LinearLayout style="@style/CartaoOpcoes">
+
+                <LinearLayout
+                    android:id="@+id/rowSoundsRoulette"
+                    style="@style/LinhaOpcao">
+
+                    <LinearLayout style="@style/LinhaOpcaoTextos">
+
+                        <TextView
+                            style="@style/LinhaOpcaoTitulo"
+                            android:text="Roleta" />
+
+                        <TextView
+                            style="@style/LinhaOpcaoDetalhe"
+                            android:text="Giro, vitória e derrota" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreviewWin"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Vitória"
+                        android:textAllCaps="false"
+                        android:textColor="@color/link" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreviewLose"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Derrota"
+                        android:textAllCaps="false"
+                        android:textColor="@color/link" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchSoundsRoulette"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View style="@style/LinhaOpcaoDivisor" />
+
+                <LinearLayout
+                    android:id="@+id/rowSoundsNotifications"
+                    style="@style/LinhaOpcao">
+
+                    <LinearLayout style="@style/LinhaOpcaoTextos">
+
+                        <TextView
+                            style="@style/LinhaOpcaoTitulo"
+                            android:text="Notificações" />
+
+                        <TextView
+                            style="@style/LinhaOpcaoDetalhe"
+                            android:text="Quando chega uma notificação nova" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreviewNotification"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ouvir"
+                        android:textAllCaps="false"
+                        android:textColor="@color/link" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchSoundsNotifications"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="O volume final também depende do volume de mídia do celular."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

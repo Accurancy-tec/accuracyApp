@@ -21,6 +21,7 @@ import com.example.accurancymobileapp.network.client.RetrofitClient;
 import com.example.accurancymobileapp.network.service.ApiService;
 import com.example.accurancymobileapp.response.RouletteResponse;
 import com.example.accurancymobileapp.ui.RouletteWheelView;
+import com.example.accurancymobileapp.utils.AppSounds;
 import com.example.accurancymobileapp.utils.Aviso;
 import com.example.accurancymobileapp.utils.CallbackDaTela;
 import com.example.accurancymobileapp.utils.MascaraMonetaria;
@@ -77,6 +78,8 @@ public class RouletteActivity extends AppCompatActivity {
         edtAmount = findViewById(R.id.edtRouletteAmount);
         btnSpin = findViewById(R.id.btnRouletteSpin);
 
+        AppSounds.preload(this);
+        wheel.setOnPocketPassed(() -> AppSounds.play(this, AppSounds.Sound.ROULETTE_TICK));
         numberPicker.setMinValue(0);
         numberPicker.setMaxValue(36);
         edtAmount.addTextChangedListener(new MascaraMonetaria(edtAmount));
@@ -157,6 +160,7 @@ public class RouletteActivity extends AppCompatActivity {
                 ? "Você ganhou " + currency.format(r.result) + "!"
                 : "Você perdeu " + currency.format(-r.result) + ".";
         tvResult.setText("Deu " + r.number + " " + color + ". " + outcome);
+        AppSounds.play(this, r.won ? AppSounds.Sound.ROULETTE_WIN : AppSounds.Sound.ROULETTE_LOSE);
         tvResult.setTextColor(ContextCompat.getColor(this, r.won ? R.color.green_positive : R.color.red_negative));
         showBalance(r.balance);
         setControlsEnabled(true);

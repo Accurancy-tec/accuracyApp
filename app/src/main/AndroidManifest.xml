@@ -107,6 +107,9 @@
         <activity
             android:name=".activities.TrailActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.SoundSettingsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
