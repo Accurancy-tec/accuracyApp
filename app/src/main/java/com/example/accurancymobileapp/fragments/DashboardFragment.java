@@ -2,6 +2,7 @@ package com.example.accurancymobileapp.fragments;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.os.SystemClock;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -18,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.accurancymobileapp.R;
+import com.example.accurancymobileapp.activities.RouletteActivity;
 import com.example.accurancymobileapp.activities.FormAdicionarSaldoActivity;
 import com.example.accurancymobileapp.activities.FormCriarWalletActivity;
 import com.example.accurancymobileapp.activities.NotificacoesActivity;
@@ -87,12 +89,29 @@ public class DashboardFragment extends Fragment {
         super(R.layout.fragment_dashboard);
     }
 
+    // Easter egg: three quick taps on the greeting open the roulette.
+    private static final long NAME_TAPS_WINDOW_MS = 1200;
+    private final long[] nameTaps = new long[3];
+    private int nameTapCount = 0;
+
+    private void countNameTap() {
+        long now = SystemClock.elapsedRealtime();
+        nameTaps[nameTapCount % 3] = now;
+        nameTapCount++;
+        long oldest = nameTaps[nameTapCount % 3];
+        if (nameTapCount >= 3 && now - oldest <= NAME_TAPS_WINDOW_MS) {
+            nameTapCount = 0;
+            startActivity(new Intent(requireContext(), RouletteActivity.class));
+        }
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         api = RetrofitClient.getApiService(requireContext());
 
         tvNomeUsuario = view.findViewById(R.id.tvNomeUsuario);
+        tvNomeUsuario.setOnClickListener(v -> countNameTap());
         tvSaldoTotal = view.findViewById(R.id.tvSaldoTotal);
         tvInvestido = view.findViewById(R.id.tvInvestido);
         tvSaldoLivre = view.findViewById(R.id.tvSaldoLivre);

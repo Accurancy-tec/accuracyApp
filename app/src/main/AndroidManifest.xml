@@ -98,6 +98,9 @@
         <activity
             android:name=".activities.ReportActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.RouletteActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
