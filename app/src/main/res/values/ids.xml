@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="tag_spinner_animado" type="id" />
+    <!-- Profile section, opened from the "+" menu of the bottom bar (not a tab). -->
+    <item name="nav_profile" type="id" />
 </resources>

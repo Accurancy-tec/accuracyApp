@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 
 import com.example.accurancymobileapp.R;
+import com.example.accurancymobileapp.activities.MainPageActivity;
 import com.example.accurancymobileapp.ui.TutorialOverlay;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -84,8 +85,9 @@ public final class TutorialTour {
                             + "gráfico das movimentações e a lista de todas as operações, com filtro por tipo.",
                     R.id.nav_historic, R.id.resumoHistorico),
             new Passo("Ajuda e preferências",
-                    "No Perfil você troca o tema entre claro e escuro, vê as perguntas frequentes, fala "
-                            + "com a equipe e pode rever este tour quando quiser.",
+                    "O botão + da barra de baixo abre o Perfil (tema claro ou escuro, perguntas "
+                            + "frequentes e contato com a equipe), o Relatório da conta e este tutorial, "
+                            + "para rever quando quiser.",
                     R.id.nav_profile, R.id.itemAparencia),
     };
 
@@ -175,9 +177,7 @@ public final class TutorialTour {
         final int minhaGeracao = geracao;
         final Passo passo = PASSOS[novo];
 
-        if (passo.navId != 0 && navegacao.getSelectedItemId() != passo.navId) {
-            navegacao.setSelectedItemId(passo.navId);
-        }
+        if (passo.navId != 0) abrirSecao(passo.navId);
 
         if (passo.alvoId == 0) {
             // Centered card; give the tab a moment to appear behind it.
@@ -272,10 +272,16 @@ public final class TutorialTour {
         if (registrarVisto) TutorialPrefs.concluir(activity);
         // Leaves the user on the first tab, where the next steps (add balance, create a wallet) start.
         overlay.fechar(() -> {
-            if (!activity.isFinishing() && !activity.isDestroyed()
-                    && navegacao.getSelectedItemId() != R.id.nav_home) {
-                navegacao.setSelectedItemId(R.id.nav_home);
-            }
+            if (!activity.isFinishing() && !activity.isDestroyed()) abrirSecao(R.id.nav_home);
         });
+    }
+
+    /** Opens a tab of the bar or the profile, which is reached through the "+" menu. */
+    private void abrirSecao(@IdRes int secao) {
+        if (activity instanceof MainPageActivity) {
+            ((MainPageActivity) activity).showSection(secao);
+        } else if (navegacao.getSelectedItemId() != secao) {
+            navegacao.setSelectedItemId(secao);
+        }
     }
 }

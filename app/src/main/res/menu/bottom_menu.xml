@@ -1,28 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixed tabs of the floating bar. Profile, report and tutorial live in the "+" menu. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/house"
-        android:title="Home"/>
+        android:title="Início" />
 
     <item
         android:id="@+id/nav_wallet"
         android:icon="@drawable/wallet"
-        android:title="Carteira"/>
+        android:title="Carteira" />
 
     <item
         android:id="@+id/nav_aporte"
         android:icon="@drawable/dollar"
-        android:title="Aportes"/>
+        android:title="Aportes" />
 
     <item
         android:id="@+id/nav_historic"
         android:icon="@drawable/clock"
-        android:title="Histórico"/>
-
-    <item
-        android:id="@+id/nav_profile"
-        android:icon="@drawable/user"
-        android:title="Perfil"/>
+        android:title="Histórico" />
 
 </menu>

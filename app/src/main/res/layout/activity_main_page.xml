@@ -6,28 +6,188 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_deep"
     tools:context=".activities.MainPageActivity">
 
     <FrameLayout
         android:id="@+id/frameContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintBottom_toTopOf="@id/navBar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
+    <!-- Dims the screen while the "+" menu is open; a tap closes it. -->
+    <View
+        android:id="@+id/moreMenuScrim"
         android:layout_width="0dp"
-        android:layout_height="70dp"
-        android:background="@color/bg_deep"
-        app:menu="@menu/bottom_menu"
-        app:itemActiveIndicatorStyle="@null"
-        app:labelVisibilityMode="unlabeled"
-        app:itemIconTint="@color/buttom_nav_colors"
+        android:layout_height="0dp"
+        android:background="#66000000"
+        android:clickable="true"
+        android:contentDescription="Fechar menu"
+        android:focusable="true"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/moreMenu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/card_background"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="12dp"
+        app:layout_constraintBottom_toTopOf="@id/navBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/borda"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="8dp">
+
+            <LinearLayout
+                android:id="@+id/moreProfile"
+                style="@style/MaisMenuLinha">
+
+                <ImageView
+                    style="@style/MaisMenuIcone"
+                    android:src="@drawable/user" />
+
+                <LinearLayout style="@style/MaisMenuTextos">
+
+                    <TextView
+                        style="@style/MaisMenuTitulo"
+                        android:text="Perfil" />
+
+                    <TextView
+                        style="@style/MaisMenuDetalhe"
+                        android:text="Sua conta, aparência, ajuda e segurança" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/moreReport"
+                style="@style/MaisMenuLinha">
+
+                <ImageView
+                    style="@style/MaisMenuIcone"
+                    android:src="@drawable/ic_report" />
+
+                <LinearLayout style="@style/MaisMenuTextos">
+
+                    <TextView
+                        style="@style/MaisMenuTitulo"
+                        android:text="Relatório" />
+
+                    <TextView
+                        style="@style/MaisMenuDetalhe"
+                        android:text="Resultado, distribuição e a análise do assistente" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/moreTutorial"
+                style="@style/MaisMenuLinha">
+
+                <ImageView
+                    style="@style/MaisMenuIcone"
+                    android:src="@drawable/ic_tutorial" />
+
+                <LinearLayout style="@style/MaisMenuTextos">
+
+                    <TextView
+                        style="@style/MaisMenuTitulo"
+                        android:text="Tutorial" />
+
+                    <TextView
+                        style="@style/MaisMenuDetalhe"
+                        android:text="Um tour guiado pelas telas do app" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Floating bar: four fixed tabs and the round "+" button. -->
+    <LinearLayout
+        android:id="@+id/navBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/card_background"
+            app:cardCornerRadius="34dp"
+            app:cardElevation="6dp"
+            app:strokeColor="@color/borda"
+            app:strokeWidth="1dp">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:minHeight="0dp"
+                app:elevation="0dp"
+                app:itemActiveIndicatorStyle="@style/BarraAbaAtiva"
+                app:itemIconSize="22dp"
+                app:itemIconTint="@color/buttom_nav_colors"
+                app:itemPaddingBottom="6dp"
+                app:itemPaddingTop="6dp"
+                app:itemTextAppearanceActive="@style/BarraAbaTexto"
+                app:itemTextAppearanceInactive="@style/BarraAbaTexto"
+                app:itemTextColor="@color/buttom_nav_colors"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_menu" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnMore"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:layout_marginStart="10dp"
+            android:clickable="true"
+            android:contentDescription="Mais opções: perfil, relatório e tutorial"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/card_background"
+            app:cardCornerRadius="34dp"
+            app:cardElevation="6dp"
+            app:strokeColor="@color/borda"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/imgMore"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_menu_more"
+                app:tint="@color/text_primary" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
