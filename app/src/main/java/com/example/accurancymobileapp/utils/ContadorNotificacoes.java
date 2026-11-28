@@ -21,6 +21,7 @@ public final class ContadorNotificacoes {
                     @Override
                     public void aoSucesso(@NonNull NotificacoesResponse resposta) {
                         mostrar(sino, badge, resposta.getNaoLidas());
+                        AppSounds.onUnreadCount(tela.requireContext(), resposta.getNaoLidas());
                     }
 
                     @Override
