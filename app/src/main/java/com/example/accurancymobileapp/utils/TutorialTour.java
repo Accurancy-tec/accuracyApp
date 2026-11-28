@@ -85,7 +85,8 @@ public final class TutorialTour {
                             + "gráfico das movimentações e a lista de todas as operações, com filtro por tipo.",
                     R.id.nav_historic, R.id.resumoHistorico),
             new Passo("Ajuda e preferências",
-                    "O botão + da barra de baixo abre o Perfil e o Relatório da conta. No Perfil você "
+                    "O botão + da barra de baixo abre o Perfil, os Cursos em vídeo (com quiz) e o "
+                            + "Relatório da conta. No Perfil você "
                             + "troca o tema, vê as perguntas frequentes, fala com a equipe e pode rever "
                             + "este tour quando quiser.",
                     R.id.nav_profile, R.id.itemAparencia),

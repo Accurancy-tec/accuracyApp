@@ -76,6 +76,26 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/moreCourses"
+                style="@style/MaisMenuLinha">
+
+                <ImageView
+                    style="@style/MaisMenuIcone"
+                    android:src="@drawable/ic_courses" />
+
+                <LinearLayout style="@style/MaisMenuTextos">
+
+                    <TextView
+                        style="@style/MaisMenuTitulo"
+                        android:text="Cursos" />
+
+                    <TextView
+                        style="@style/MaisMenuDetalhe"
+                        android:text="Trilhas em vídeo e quizzes, as mesmas do site" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/moreReport"
                 style="@style/MaisMenuLinha">
 
@@ -151,7 +171,7 @@
             android:layout_height="74dp"
             android:layout_marginStart="10dp"
             android:clickable="true"
-            android:contentDescription="Mais opções: perfil e relatório"
+            android:contentDescription="Mais opções: perfil, cursos e relatório"
             android:focusable="true"
             app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="37dp"
