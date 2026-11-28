@@ -22,8 +22,8 @@ android {
         applicationId = "com.example.accurancymobileapp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 40100
-        versionName = "4.1.0"
+        versionCode = 40200
+        versionName = "4.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -36,7 +36,7 @@ android {
             buildConfigField(
                 "String",
                 "API_URL",
-                "\"https://accuracyappapi.onrender.com/\""
+                "\"https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi/\""
             )
         }
         debug {
