@@ -287,7 +287,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="15dp"
-                android:layout_weight="1"
                 app:cardBackgroundColor="@color/card_background"
                 app:cardCornerRadius="16dp"
                 app:strokeColor="@color/borda"
@@ -360,11 +359,12 @@
             </LinearLayout>
 
 
+            <!-- wrap_content: the page scrolls as a whole and every transaction is listed -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerHistorico"
                 android:layout_width="match_parent"
-                android:layout_height="287dp"
-                android:nestedScrollingEnabled="true"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
                 android:paddingHorizontal="16dp"
                 android:layout_marginTop="10dp"
                 tools:itemCount="8"

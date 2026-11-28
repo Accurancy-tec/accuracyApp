@@ -34,9 +34,9 @@ public final class ConteudoAjuda {
     public static List<Secao> secoes() {
         return Arrays.asList(
                 new Secao("Conta e cadastro",
-                        new Pergunta("Preciso informar CPF para criar a conta?",
-                                "Não. O cadastro pede só nome, e-mail e senha. O telefone é opcional "
-                                        + "e pode ser adicionado depois, na aba Perfil."),
+                        new Pergunta("Quais dados preciso informar para criar a conta?",
+                                "Só nome, e-mail e senha. O telefone é opcional e pode ser adicionado "
+                                        + "depois, na aba Perfil."),
                         new Pergunta("Não recebi o código de confirmação do e-mail",
                                 "Confira a caixa de spam e a aba de promoções. O código vale por 10 minutos; "
                                         + "se ele expirar, peça um novo na tela de confirmação. Você só consegue "

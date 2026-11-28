@@ -22,6 +22,7 @@ import com.example.accurancymobileapp.response.QuoteResponse;
 import com.example.accurancymobileapp.response.ReportResponse;
 import com.example.accurancymobileapp.response.TermsStatusResponse;
 import com.example.accurancymobileapp.response.RespostaSimples;
+import com.example.accurancymobileapp.response.RouletteResponse;
 import com.example.accurancymobileapp.response.ResumoPatrimonioResponse;
 import com.example.accurancymobileapp.response.SessionsResponse;
 import com.example.accurancymobileapp.response.StockHistoryResponse;
@@ -331,4 +332,12 @@ public interface ApiService {
     /** Account numbers for the last N days (1 to 365), notes and the assistant's analysis. */
     @GET("relatorios/resumo")
     Call<ReportResponse> report(@Query("dias") int days);
+
+    /** Roulette easter egg: spins with the general (fictitious) balance. */
+    @POST("carteiras/roleta")
+    Call<RouletteResponse> spinRoulette(@Body Map<String, Object> body);
+
+    /** General balance and the totals of the user's spins. */
+    @GET("carteiras/roleta")
+    Call<RouletteResponse> rouletteStats();
 }

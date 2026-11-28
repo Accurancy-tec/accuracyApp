@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.accurancymobileapp.R;
+import com.example.accurancymobileapp.utils.AssetLogo;
 import com.example.accurancymobileapp.utils.SiglaIcone;
 import com.example.accurancymobileapp.model.Aporte;
 import com.example.accurancymobileapp.utils.AporteDetalhes;
@@ -54,7 +55,13 @@ public class HistoricAdapter extends RecyclerView.Adapter<HistoricAdapter.Aporte
         Aporte aporte = historicList.get(position);
 
         holder.txtNomeAtivo.setText(textoOuPadrao(aporte.getNameAtivo(), textoOuPadrao(aporte.getAtivoAporte(), "Ativo")));
-        SiglaIcone.aplicarSeSimbolo(holder.txtIconAtivo, aporte.getAtivoAporte(), R.drawable.ic_ativo_placeholder);
+        if (aporte.isRendaFixa()) {
+            SiglaIcone.aplicarSeSimbolo(holder.txtIconAtivo, aporte.getAtivoAporte(), R.drawable.ic_ativo_placeholder);
+            SvgLogoLoader.carregar(null, holder.txtIconAtivo); // a recycled row must not get a late logo
+        } else {
+            // Same logo as Aportes and the dashboard highlights (initials when there is none).
+            AssetLogo.show(holder.txtIconAtivo, aporte.getAtivoAporte());
+        }
         holder.txtVariacaoAtivo.setText(textoOuPadrao(aporte.getTipoAporte(), "Movimentação"));
         holder.txtValorAtivo.setText(formatoMoeda.format(aporte.getValorAporte()));
         holder.txtSubtituloAtivo.setText(montarSubtitulo(aporte));
