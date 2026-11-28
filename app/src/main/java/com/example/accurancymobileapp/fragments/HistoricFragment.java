@@ -53,6 +53,14 @@ public class HistoricFragment extends Fragment {
     private String tipoSelecionado = "Todos";
     private final Locale ptBR = Locale.forLanguageTag("pt-BR");
 
+    // The list shows one page at a time so the screen does not grow forever.
+    private static final int ITENS_POR_PAGINA = 10;
+    private final List<Aporte> listaFiltrada = new ArrayList<>();
+    private int paginaAtual = 0;
+    private View paginacao, tvVazio;
+    private TextView tvPagina;
+    private View btnAnterior, btnProxima;
+
     public HistoricFragment() { super(R.layout.fragment_historic); }
 
     @Override
@@ -73,6 +81,13 @@ public class HistoricFragment extends Fragment {
         btnMes = view.findViewById(R.id.btnMes);
         btnAno = view.findViewById(R.id.btnAno);
         graficoHistorico = view.findViewById(R.id.graficoHistorico);
+        paginacao = view.findViewById(R.id.paginacaoHistorico);
+        tvPagina = view.findViewById(R.id.tvPaginaHistorico);
+        tvVazio = view.findViewById(R.id.tvHistoricoVazio);
+        btnAnterior = view.findViewById(R.id.btnPaginaAnterior);
+        btnProxima = view.findViewById(R.id.btnPaginaProxima);
+        btnAnterior.setOnClickListener(v -> irParaPagina(paginaAtual - 1));
+        btnProxima.setOnClickListener(v -> irParaPagina(paginaAtual + 1));
         esqueletoGrafico = view.findViewById(R.id.esqueletoGraficoHistorico);
 
         btnSemana.setOnClickListener(v -> selecionarPeriodo(PeriodoHistorico.SEMANA, btnSemana));
@@ -163,7 +178,10 @@ public class HistoricFragment extends Fragment {
                 paraLista.add(aporte);
             }
         }
-        adapter.atualizarLista(paraLista);
+        listaFiltrada.clear();
+        listaFiltrada.addAll(paraLista);
+        paginaAtual = 0;
+        mostrarPagina();
         atualizarResumo(doPeriodo);
         atualizarGrafico(doPeriodo);
     }
@@ -295,4 +313,32 @@ public class HistoricFragment extends Fragment {
         ChartHelper.configurarGraficoHistorico(graficoHistorico, rotulos, compras, vendas);
     }
 
+
+    private int totalPaginas() {
+        return Math.max(1, (listaFiltrada.size() + ITENS_POR_PAGINA - 1) / ITENS_POR_PAGINA);
+    }
+
+    private void irParaPagina(int pagina) {
+        if (pagina < 0 || pagina >= totalPaginas()) return;
+        paginaAtual = pagina;
+        mostrarPagina();
+        // Brings the start of the list into view on a new page.
+        recyclerHistorico.post(() -> recyclerHistorico.requestRectangleOnScreen(
+                new android.graphics.Rect(0, 0, recyclerHistorico.getWidth(), 1), false));
+    }
+
+    private void mostrarPagina() {
+        int inicio = paginaAtual * ITENS_POR_PAGINA;
+        int fim = Math.min(listaFiltrada.size(), inicio + ITENS_POR_PAGINA);
+        adapter.atualizarLista(inicio < fim ? new ArrayList<>(listaFiltrada.subList(inicio, fim)) : new ArrayList<>());
+        int paginas = totalPaginas();
+        paginacao.setVisibility(listaFiltrada.size() > ITENS_POR_PAGINA ? View.VISIBLE : View.GONE);
+        tvVazio.setVisibility(listaFiltrada.isEmpty() ? View.VISIBLE : View.GONE);
+        tvPagina.setText("Página " + (paginaAtual + 1) + " de " + paginas
+                + " · " + listaFiltrada.size() + (listaFiltrada.size() == 1 ? " transação" : " transações"));
+        btnAnterior.setEnabled(paginaAtual > 0);
+        btnProxima.setEnabled(paginaAtual < paginas - 1);
+        btnAnterior.setAlpha(paginaAtual > 0 ? 1f : 0.4f);
+        btnProxima.setAlpha(paginaAtual < paginas - 1 ? 1f : 0.4f);
+    }
 }
