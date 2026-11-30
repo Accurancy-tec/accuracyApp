@@ -119,27 +119,30 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Floating bar: four fixed tabs and the round "+" button. -->
+    <!-- Floating bar: four fixed tabs (icons only; holding one shows its name) and the round
+         "+" button. It sits above the system gesture handle with room for the card shadows. -->
     <LinearLayout
         android:id="@+id/navBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
+        android:paddingHorizontal="16dp"
         android:paddingTop="6dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="14dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
-            android:layout_height="74dp"
+            android:layout_height="60dp"
             android:layout_weight="1"
             app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="37dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="4dp"
             app:strokeColor="@color/borda"
             app:strokeWidth="1dp">
 
@@ -148,41 +151,38 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:paddingHorizontal="6dp"
                 android:background="@android:color/transparent"
                 android:minHeight="0dp"
+                android:paddingHorizontal="6dp"
                 app:elevation="0dp"
                 app:itemActiveIndicatorStyle="@style/BarraAbaAtiva"
-                app:itemIconSize="22dp"
+                app:itemIconSize="24dp"
                 app:itemIconTint="@color/buttom_nav_colors"
-                app:itemPaddingBottom="2dp"
-                app:itemPaddingTop="2dp"
-                app:itemTextAppearanceActive="@style/BarraAbaTexto"
-                app:itemTextAppearanceInactive="@style/BarraAbaTexto"
-                app:itemTextColor="@color/buttom_nav_colors"
-                app:labelVisibilityMode="labeled"
+                app:itemPaddingBottom="0dp"
+                app:itemPaddingTop="0dp"
+                app:labelVisibilityMode="unlabeled"
                 app:menu="@menu/bottom_menu" />
 
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnMore"
-            android:layout_width="74dp"
-            android:layout_height="74dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
             android:layout_marginStart="10dp"
             android:clickable="true"
             android:contentDescription="Mais opções: perfil, cursos e relatório"
             android:focusable="true"
             app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="37dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="4dp"
             app:strokeColor="@color/borda"
             app:strokeWidth="1dp">
 
             <ImageView
                 android:id="@+id/imgMore"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_menu_more"
