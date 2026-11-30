@@ -22,8 +22,8 @@ android {
         applicationId = "com.example.accurancymobileapp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 40300
-        versionName = "4.3.0"
+        versionCode = 40400
+        versionName = "4.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
