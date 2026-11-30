@@ -1,5 +1,6 @@
 package com.example.accurancymobileapp.activities;
 
+import android.Manifest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -8,6 +9,8 @@ import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -22,6 +25,7 @@ import com.example.accurancymobileapp.fragments.CriarWalletFragment;
 import com.example.accurancymobileapp.fragments.DashboardFragment;
 import com.example.accurancymobileapp.fragments.HistoricFragment;
 import com.example.accurancymobileapp.fragments.ProfileFragment;
+import com.example.accurancymobileapp.notifications.PhoneNotifications;
 import com.example.accurancymobileapp.utils.TermsGate;
 import com.example.accurancymobileapp.utils.TutorialPrefs;
 import com.example.accurancymobileapp.utils.TutorialTour;
@@ -42,6 +46,11 @@ public class MainPageActivity extends AppCompatActivity {
     private View moreMenu, moreMenuScrim;
     private @IdRes int currentSection = 0;
     private OnBackPressedCallback backCallback;
+    // Android 13+ asks before an app can show notifications on the phone.
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) PhoneNotifications.checkNow(this);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,6 +73,7 @@ public class MainPageActivity extends AppCompatActivity {
         setUpNavigation();
         setUpMoreMenu();
         setUpBack();
+        PhoneNotifications.start(this);
 
         if (savedInstanceState == null) {
             showSection(R.id.nav_home);
@@ -71,6 +81,9 @@ public class MainPageActivity extends AppCompatActivity {
             // The terms come first; then, on the first access after creating the account,
             // the tutorial walks the user through the app.
             TermsGate.check(this, () -> {
+                if (!TutorialPrefs.pendente(this) && PhoneNotifications.shouldAskPermission(this)) {
+                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+                }
                 if (TutorialPrefs.pendente(this)) {
                     findViewById(R.id.main).postDelayed(() -> {
                         if (!isFinishing() && !isDestroyed()) {

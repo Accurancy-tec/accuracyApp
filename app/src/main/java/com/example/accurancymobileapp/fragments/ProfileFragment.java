@@ -29,6 +29,7 @@ import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.activities.AjudaActivity;
 import com.example.accurancymobileapp.activities.DevicesActivity;
 import com.example.accurancymobileapp.activities.SoundSettingsActivity;
+import com.example.accurancymobileapp.notifications.PhoneNotifications;
 import com.example.accurancymobileapp.activities.LoginActivity;
 import com.example.accurancymobileapp.activities.NotificacoesActivity;
 import com.example.accurancymobileapp.model.User;
@@ -449,6 +450,7 @@ public class ProfileFragment extends Fragment {
         SessionManager sessao = new SessionManager(requireContext());
         encerrarSessaoNoServidor(sessao.getRefreshToken());
         sessao.logout();
+        PhoneNotifications.stop(requireContext());
 
         Intent it = new Intent(requireContext(), LoginActivity.class);
         it.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
