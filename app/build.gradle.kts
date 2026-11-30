@@ -81,6 +81,8 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    // Periodic background check that turns new account notifications into phone notifications.
+    implementation("androidx.work:work-runtime:2.10.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     implementation("com.caverock:androidsvg-aar:1.4")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")

@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.example.accurancymobileapp.BuildConfig;
 import com.example.accurancymobileapp.activities.LoginActivity;
+import com.example.accurancymobileapp.notifications.PhoneNotifications;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -380,6 +381,7 @@ public class AuthInterceptor implements Interceptor {
         redirecionando = true;
 
         sessionManager.logout();
+        PhoneNotifications.stop(appContext);
 
         Intent intent =
                 new Intent(
