@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "921898084508",
+    "project_id": "accuracy-604df",
+    "storage_bucket": "accuracy-604df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:921898084508:android:ee8179c4f7a92f9ff42559",
+        "android_client_info": {
+          "package_name": "com.example.accurancymobileapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOHuMPgpgyGrTPpYSkYWbGdjTqIl0geaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

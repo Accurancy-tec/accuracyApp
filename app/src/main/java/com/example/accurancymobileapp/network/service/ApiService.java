@@ -305,6 +305,10 @@ public interface ApiService {
     @POST("notificacoes/marcar-lidas")
     Call<NotificacoesResponse> marcarNotificacoesLidas(@Body Map<String, Object> corpo);
 
+    /** Registers the FCM token against the session represented by the current JWT. */
+    @POST("notificacoes/registrar-dispositivo")
+    Call<ResponseBody> registerFcmToken(@Body Map<String, String> body);
+
     // ---- Fale com a equipe ----
 
     @POST("auth/perguntaEnviar")

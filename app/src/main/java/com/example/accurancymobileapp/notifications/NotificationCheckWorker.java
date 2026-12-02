@@ -56,7 +56,7 @@ public class NotificationCheckWorker extends Worker {
 
             List<Notificacao> fresh = new ArrayList<>();
             for (Notificacao n : all) {
-                if (n.getId() > last && !n.isLida()) fresh.add(n);
+                if (n.getId() > last && !n.isLida() && !PhoneNotifications.wasShown(context, n.getId())) fresh.add(n);
             }
             fresh.sort((a, b) -> Integer.compare(b.getId(), a.getId()));
             PhoneNotifications.show(context, fresh);
