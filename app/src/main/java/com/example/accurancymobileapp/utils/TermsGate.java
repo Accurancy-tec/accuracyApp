@@ -81,6 +81,13 @@ public final class TermsGate {
                 .setPositiveButton("Aceitar", null)
                 .create();
 
+        final boolean[] accepted = {false};
+        dialog.setOnDismissListener(ignored -> {
+            if (accepted[0] && !activity.isFinishing() && !activity.isDestroyed()) {
+                activity.getWindow().getDecorView().post(onReady);
+            }
+        });
+
         dialog.setOnShowListener(d -> {
             Button accept = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
             accept.setEnabled(false);
@@ -95,8 +102,8 @@ public final class TermsGate {
                         if (activity.isFinishing() || activity.isDestroyed()) return;
                         RespostaSimples result = response.body();
                         if (response.isSuccessful() && result != null && result.ok()) {
+                            accepted[0] = true;
                             dialog.dismiss();
-                            onReady.run();
                             return;
                         }
                         showError(result != null ? result.texto(null) : null);

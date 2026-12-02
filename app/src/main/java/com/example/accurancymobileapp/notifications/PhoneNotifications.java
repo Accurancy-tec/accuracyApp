@@ -108,7 +108,7 @@ public final class PhoneNotifications {
 
     /** Shows the new notifications, newest first; more than a few become one summary. */
     static void show(@NonNull Context context, @NonNull List<Notificacao> fresh) {
-        if (fresh.isEmpty() || !canPost(context)) return;
+        if (fresh.isEmpty() || !canPost(context) || AppVisibility.isAppInForeground()) return;
         createChannel(context);
         NotificationManagerCompat manager = NotificationManagerCompat.from(context);
         PendingIntent open = PendingIntent.getActivity(context, 0,

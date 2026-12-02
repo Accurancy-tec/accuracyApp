@@ -564,9 +564,14 @@ public class LoginActivity extends AppCompatActivity {
                     // The API does not say whether the Google account is new, so the tour is offered
                     // once per account on this device.
                     String emailGoogle = login.getUser() != null ? login.getUser().getEmail_usuario() : null;
-                    if (emailGoogle != null && !emailGoogle.isEmpty()
-                            && !TutorialPrefs.jaViu(LoginActivity.this, emailGoogle)) {
-                        TutorialPrefs.marcarPendente(LoginActivity.this, emailGoogle);
+                    String tutorialIdentity = emailGoogle;
+                    if ((tutorialIdentity == null || tutorialIdentity.trim().isEmpty())
+                            && login.getUser() != null && login.getUser().getId_usuario() > 0) {
+                        tutorialIdentity = "google-user-" + login.getUser().getId_usuario();
+                    }
+                    if (tutorialIdentity != null && !tutorialIdentity.trim().isEmpty()
+                            && !TutorialPrefs.jaViu(LoginActivity.this, tutorialIdentity)) {
+                        TutorialPrefs.marcarPendente(LoginActivity.this, tutorialIdentity);
                     }
                     Aviso.makeText(LoginActivity.this,
                             nome != null && !nome.isEmpty() ? "Bem-vindo " + nome : "Bem-vindo!",
