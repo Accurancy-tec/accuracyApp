@@ -6,9 +6,7 @@ plugins {
 android {
     namespace = "com.example.accurancymobileapp"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     buildFeatures {
@@ -55,6 +53,7 @@ android {
 
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-process:2.11.1")
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
