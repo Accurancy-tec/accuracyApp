@@ -24,14 +24,9 @@ import java.util.Map;
 
 import retrofit2.Call;
 
-/**
- * Asks for the 6 digit code the API e-mailed. Opened after the sign-up and when the login says the
- * e-mail is not confirmed yet. Finishes with RESULT_OK (and the e-mail) when the code is accepted.
- */
 public class VerificarEmailActivity extends AppCompatActivity {
 
     public static final String EXTRA_EMAIL = "email";
-    /** When true a new code is requested as soon as the screen opens (used when coming from the login). */
     public static final String EXTRA_ENVIAR_AO_ABRIR = "enviar_ao_abrir";
 
     private static final long ESPERA_REENVIO_MS = 60_000L;

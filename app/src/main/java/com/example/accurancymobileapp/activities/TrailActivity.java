@@ -39,10 +39,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * One trail of the site: its video lessons (opened in YouTube, marked as watched here) and the
- * quiz at the end. Progress and answers are the same ones the site shows.
- */
 public class TrailActivity extends AppCompatActivity {
 
     private static final String EXTRA_ID = "trail_id";
@@ -173,7 +169,6 @@ public class TrailActivity extends AppCompatActivity {
 
             @Override
             public void aoErro(@NonNull String message) {
-                // Lessons still play; only the watched marks are missing.
             }
         });
     }
@@ -193,8 +188,6 @@ public class TrailActivity extends AppCompatActivity {
             }
         });
     }
-
-    // ---------------------------------------------------------------- lessons
 
     private void showLessons() {
         lessonsList.removeAllViews();
@@ -272,8 +265,6 @@ public class TrailActivity extends AppCompatActivity {
             }
         });
     }
-
-    // ------------------------------------------------------------------- quiz
 
     private void showQuiz() {
         quizList.removeAllViews();

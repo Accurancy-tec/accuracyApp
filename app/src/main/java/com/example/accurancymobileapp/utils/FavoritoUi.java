@@ -5,7 +5,6 @@ import android.widget.ImageView;
 import com.example.accurancymobileapp.R;
 import androidx.core.content.ContextCompat;
 
-/** Draws the heart used on lists and details, and names categories for the user. */
 public final class FavoritoUi {
 
     private static final int COR_FAVORITO = 0xFFFF4D6D;
@@ -19,7 +18,6 @@ public final class FavoritoUi {
         coracao.setContentDescription(favorito ? "Remover dos favoritos" : "Adicionar aos favoritos");
     }
 
-    /** Same as {@link #aplicar} but pops the heart when it was just favorited. */
     public static void aplicarComAnimacao(ImageView coracao, boolean favorito) {
         aplicar(coracao, favorito);
         if (favorito) {
@@ -27,7 +25,6 @@ public final class FavoritoUi {
         }
     }
 
-    /** User-facing category name ("Internacional" holds the foreign currencies). */
     public static String rotuloCategoria(String categoria) {
         String canonica = FavoritosCache.categoriaCanonica(categoria);
         if (canonica == null) return categoria == null ? "" : categoria;

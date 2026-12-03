@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Dúvida enviada pelo "Fale com a equipe", com a resposta quando houver. */
 public class PerguntaUsuario {
 
     @SerializedName("id_pergunta")

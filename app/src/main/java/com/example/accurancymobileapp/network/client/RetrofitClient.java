@@ -22,7 +22,6 @@ public class RetrofitClient {
 
         AuthInterceptor interceptor = new AuthInterceptor(sessionManager,context);
 
-        // Logs only in debug builds and never prints credentials (headers and JSON secrets are masked).
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor(message -> Log.d(
                 "HTTP",
                 message.replaceAll(

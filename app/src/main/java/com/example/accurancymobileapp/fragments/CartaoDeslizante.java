@@ -13,10 +13,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
-/**
- * Base dos cartões que sobem da parte de baixo da tela: abrem já expandidos e deixam
- * o fundo arredondado do layout aparecer (a janela do sistema fica transparente).
- */
+
 public abstract class CartaoDeslizante extends BottomSheetDialogFragment {
 
     @Override

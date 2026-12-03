@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.model;
 
 import java.io.Serializable;
 
-// Criei essa classe para testes, depois da pra trocar pela que ja tem o AporteAdapter esta usando essa classe
 public class Aporte {
 
     private int id_carteira;
@@ -18,7 +17,6 @@ public class Aporte {
     private DetalheRendaFixa detalhe_renda_fixa;
     private DetalheRendaVariavel detalhe_renda_variavel;
 
-    /** Conditions contracted at the time of a fixed income application (null for other categories). */
     public static class DetalheRendaFixa implements Serializable {
         private int id_titulo;
         private double taxa_contratada;
@@ -33,7 +31,6 @@ public class Aporte {
         public String getLiquidez() { return liquidez; }
     }
 
-    /** Quantity and unit price of a variable income order (null for other categories). */
     public static class DetalheRendaVariavel implements Serializable {
         private Double quantidade;
         private Double preco_unitario;

@@ -9,12 +9,10 @@ import androidx.fragment.app.Fragment;
 import com.example.accurancymobileapp.network.client.RetrofitClient;
 import com.example.accurancymobileapp.response.NotificacoesResponse;
 
-/** Número de notificações não lidas sobre o sino (início e perfil). */
 public final class ContadorNotificacoes {
 
     private ContadorNotificacoes() {}
 
-    /** Consulta o contador na API. Em caso de erro o sino fica como estava. */
     public static void atualizar(@NonNull Fragment tela, @NonNull View sino, @NonNull TextView badge) {
         RetrofitClient.getApiService(tela.requireContext()).contarNotificacoes()
                 .enqueue(new CallbackDaTela<NotificacoesResponse>(tela) {
@@ -26,7 +24,6 @@ public final class ContadorNotificacoes {
 
                     @Override
                     public void aoErro(@NonNull String mensagem) {
-                        // O contador é só um aviso; sem rede, a tela segue normalmente.
                     }
                 });
     }

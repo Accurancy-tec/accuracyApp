@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
 
 import com.example.accurancymobileapp.R;
 
-/** A plain view that shows the shimmer placeholder while it is on screen. */
 public class ShimmerView extends View {
 
     private final ShimmerDrawable shimmer;

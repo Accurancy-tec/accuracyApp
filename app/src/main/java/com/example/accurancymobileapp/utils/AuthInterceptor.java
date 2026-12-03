@@ -98,7 +98,6 @@ public class AuthInterceptor implements Interceptor {
 
             Log.d("AUTH", "Refresh Token inválido ou expirado.");
 
-            // A API marca o 401 de "aparelho desconectado" (tela Aparelhos conectados).
             forceLogout(corpoErro401.contains("\"sessao_encerrada\":true")
                     ? "Este aparelho foi desconectado da sua conta. Entre de novo."
                     : "Sua sessão expirou. Entre de novo.");
@@ -291,7 +290,6 @@ public class AuthInterceptor implements Interceptor {
         }
     }
 
-    // Keep authentication diagnostics useful without writing access or refresh tokens to Logcat.
     private String resumirRespostaAuth(String body) {
         if (body == null || body.trim().isEmpty()) {
             return "corpo vazio";
@@ -390,8 +388,7 @@ public class AuthInterceptor implements Interceptor {
                 );
 
         intent.putExtra(LoginActivity.EXTRA_AVISO, aviso);
-        // Os pedidos em andamento falham agora e as telas deles estão fechando:
-        // só o aviso do login (que explica o motivo) aparece.
+
         Aviso.silenciarExceto(LoginActivity.class, 4000L);
         intent.addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK |

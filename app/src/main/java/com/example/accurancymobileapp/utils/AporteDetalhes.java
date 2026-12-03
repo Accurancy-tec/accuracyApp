@@ -11,11 +11,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/**
- * Formatting helpers for the contribution details returned by the API
- * (detalhe_renda_fixa / detalhe_renda_variavel). Pure presentation: nothing here
- * changes balances or positions.
- */
+
 public final class AporteDetalhes {
 
     private static final Locale PT_BR = new Locale("pt", "BR");
@@ -27,7 +23,6 @@ public final class AporteDetalhes {
         return NumberFormat.getCurrencyInstance(PT_BR).format(valor);
     }
 
-    /** Converts yyyy-MM-dd to dd/MM/yyyy; returns the raw text when it is not an ISO date. */
     public static String formatarData(String valor) {
         if (valor == null || valor.trim().isEmpty()) {
             return null;
@@ -39,7 +34,6 @@ public final class AporteDetalhes {
         }
     }
 
-    /** Example: "105% CDI" or "6,1% + IPCA". */
     public static String formatarTaxa(double taxa, String indexador) {
         String valor = BigDecimal.valueOf(taxa).stripTrailingZeros().toPlainString().replace('.', ',');
         String idx = indexador == null ? "" : indexador.trim();
@@ -49,7 +43,6 @@ public final class AporteDetalhes {
         return idx.isEmpty() ? valor + "%" : valor + "% " + idx;
     }
 
-    /** Subtitle for fixed income rows: "105% CDI • Vence 01/04/2027 • 19/11/2026". */
     public static String subtituloRendaFixa(Aporte aporte) {
         StringBuilder texto = new StringBuilder();
         Aporte.DetalheRendaFixa detalhe = aporte.getDetalheRendaFixa();
@@ -70,7 +63,6 @@ public final class AporteDetalhes {
         return texto.length() == 0 ? "Renda Fixa" : texto.toString();
     }
 
-    /** Extra text for variable income rows, e.g. "R$ 38,01/un."; null when there is no detail. */
     public static String precoUnitarioTexto(Aporte aporte) {
         Aporte.DetalheRendaVariavel detalhe = aporte.getDetalheRendaVariavel();
         if (detalhe == null || detalhe.getPrecoUnitario() == null || detalhe.getPrecoUnitario() <= 0.0) {
@@ -79,7 +71,6 @@ public final class AporteDetalhes {
         return formatarMoeda(detalhe.getPrecoUnitario()) + "/un.";
     }
 
-    /** True when there is something to show in the details dialog. */
     public static boolean temDetalhes(Aporte aporte) {
         return aporte.getDetalheRendaFixa() != null || aporte.getDetalheRendaVariavel() != null;
     }

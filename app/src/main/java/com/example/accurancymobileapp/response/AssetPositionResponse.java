@@ -25,7 +25,6 @@ public class AssetPositionResponse {
     @SerializedName(value = "mensagem", alternate = {"message"})
     private String message;
 
-    /** Quanto o usuário tem do ativo em cada carteira (só as que têm alguma unidade). */
     @SerializedName("carteiras")
     private List<PosicaoCarteira> carteiras;
 

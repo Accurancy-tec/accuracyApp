@@ -203,7 +203,6 @@ public class AcaoRepository {
         );
     }
 
-    // Shared by the crypto and currency catalogs, which return the same JSON shape.
     private void executarListaSimples(Call<AcaoResponse> call, String nome, acaoCallback callback) {
         if (chamadaAtual != null && !chamadaAtual.isCanceled()) chamadaAtual.cancel();
         chamadaAtual = call;

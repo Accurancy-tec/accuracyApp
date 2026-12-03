@@ -28,13 +28,8 @@ import com.google.android.material.chip.ChipGroup;
 
 import java.math.BigDecimal;
 
-/**
- * Nova carteira. A real usa o saldo geral da conta; a simulada recebe aqui um saldo inicial
- * próprio, que não sai do saldo geral. Em caso de erro o formulário continua aberto.
- */
 public class FormCriarWalletActivity extends AppCompatActivity {
 
-    /** Extra opcional: abre o formulário com "Simulada" marcada. */
     public static final String EXTRA_SIMULADA = "simulada";
 
     private static final String ESTADO_TIPO = "tipo";

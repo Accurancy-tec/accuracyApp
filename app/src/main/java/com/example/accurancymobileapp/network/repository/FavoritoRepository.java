@@ -21,7 +21,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Loads and changes the user's favorite assets (optimistic updates with rollback). */
+
 public class FavoritoRepository {
 
     public interface ListaCallback {
@@ -31,14 +31,11 @@ public class FavoritoRepository {
     }
 
     public interface AlternarCallback {
-        /** Called right away with the new state (optimistic). */
         void onResultado(boolean favorito);
 
-        /** The server refused or was unreachable; the state went back to what it was. */
         void onError(boolean estadoAnterior, String mensagem);
     }
 
-    // Keys currently being sent, so a double tap does not send two opposite requests.
     private static final Set<String> EM_ANDAMENTO = new HashSet<>();
 
     private final ApiService apiService;
@@ -68,12 +65,10 @@ public class FavoritoRepository {
         });
     }
 
-    /** Flips the favorite state of an asset. The screen can redraw its heart immediately. */
     public void alternar(String simbolo, String nome, String categoria, AlternarCallback callback) {
         definir(simbolo, nome, categoria, !FavoritosCache.contem(simbolo, categoria), callback);
     }
 
-    /** Sets the favorite state explicitly (used when the screen knows what the user wants). */
     public void definir(String simbolo, String nome, String categoria, boolean desejado,
                         AlternarCallback callback) {
         String canonica = FavoritosCache.categoriaCanonica(categoria);
@@ -138,7 +133,6 @@ public class FavoritoRepository {
                 }
             }
         } catch (Exception ignored) {
-            // Falls back to the generic message below.
         }
         return adicionando
                 ? "Não foi possível adicionar aos favoritos."

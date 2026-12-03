@@ -5,7 +5,6 @@ import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
-/** Shared foreground state for local notifications and the Firebase Messaging receiver. */
 public final class AppVisibility {
 
     private static volatile boolean appInForeground;
@@ -13,7 +12,6 @@ public final class AppVisibility {
 
     private AppVisibility() { }
 
-    /** Register once from Application.onCreate(), on the main thread. */
     public static synchronized void initialize() {
         if (initialized) return;
         initialized = true;
@@ -31,7 +29,6 @@ public final class AppVisibility {
         });
     }
 
-    /** Thread-safe snapshot for WorkManager and Firebase background callbacks. */
     public static boolean isAppInForeground() {
         return appInForeground;
     }

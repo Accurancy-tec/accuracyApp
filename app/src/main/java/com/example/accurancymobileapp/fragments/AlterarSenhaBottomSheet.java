@@ -13,10 +13,6 @@ import com.example.accurancymobileapp.utils.PerfilCallback;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Change (or set) the password: the API e-mails a 6 digit code, then takes the code and the new
- * password. It signs the account out everywhere, so the app goes back to the login afterwards.
- */
 public class AlterarSenhaBottomSheet extends PerfilSheetBase {
 
     public static final String TAG_FRAGMENT = "AlterarSenhaBottomSheet";

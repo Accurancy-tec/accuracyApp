@@ -7,7 +7,6 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
-/** Receives high-priority data messages and displays them through the app's notification channel. */
 public class AccuracyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override

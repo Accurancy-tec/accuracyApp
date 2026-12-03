@@ -44,7 +44,6 @@ import java.util.Locale;
 public class BuyAssetActivity extends AppCompatActivity {
 
     public static final String EXTRA_TIPO_OPERACAO = "tipo_operacao";
-    /** Nome da carteira de onde sai a venda (escolhida antes, na tela do ativo). */
     public static final String EXTRA_NOME_CARTEIRA = "nome_carteira";
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -270,7 +269,7 @@ public class BuyAssetActivity extends AppCompatActivity {
 
     private void configureQuantityControls() {
         if (isFractionalAsset()) {
-            // Crypto and currencies accept fractions (up to 8 decimals); other assets stay integer-only.
+
             edtBuyQuantity.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
             edtBuyQuantity.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
             edtBuyQuantity.setFilters(new InputFilter[]{new InputFilter.LengthFilter(20)});
@@ -405,8 +404,6 @@ public class BuyAssetActivity extends AppCompatActivity {
                         + formatQuantity(sellableQuantity) + " unidade(s) para vender.";
             }
         }
-        // O saldo é conferido depois que a carteira de destino é conhecida (ver chooseWalletAndRegister):
-        // carteira real usa o saldo geral; carteira simulada, o saldo da própria simulação.
 
         return null;
     }
@@ -427,10 +424,6 @@ public class BuyAssetActivity extends AppCompatActivity {
         chooseWalletAndRegister(quantity);
     }
 
-    /**
-     * Descobre a carteira de destino (a recebida da tela anterior ou a escolhida aqui, já marcando a
-     * carteira em foco), confere o dinheiro disponível nela e só então registra a operação.
-     */
     private void chooseWalletAndRegister(BigDecimal quantity) {
         setOperationInProgress(true);
         new WalletRepository(this).buscarWallets(new WalletRepository.WalletListCallback() {
@@ -476,7 +469,6 @@ public class BuyAssetActivity extends AppCompatActivity {
         });
     }
 
-    /** Saldo geral recebido da tela anterior, ou null quando ele não veio. */
     private BigDecimal knownGeneralBalance() {
         return availableBalance >= 0.0 && Double.isFinite(availableBalance)
                 ? BigDecimal.valueOf(availableBalance).setScale(2, RoundingMode.HALF_UP)
@@ -527,7 +519,6 @@ public class BuyAssetActivity extends AppCompatActivity {
                 selectedWalletId
         );
 
-        // Quoted unit price (without the estimated fee); the API validates it against the total.
         if (isValidPrice()) {
             contribution.setPrecoUnitario(currentPrice);
         }
@@ -589,7 +580,6 @@ public class BuyAssetActivity extends AppCompatActivity {
             BigDecimal parsed = new BigDecimal(value);
             return parsed.signum() < 0 ? BigDecimal.ZERO : parsed;
         } catch (NumberFormatException exception) {
-            // Inputs such as "1.2.3" are invalid: treated as zero so the screen asks for a valid amount.
             return BigDecimal.ZERO;
         }
     }
@@ -608,13 +598,11 @@ public class BuyAssetActivity extends AppCompatActivity {
                 && assetCategory.trim().toLowerCase(java.util.Locale.ROOT).startsWith("cripto");
     }
 
-    /** Foreign currencies are stored under the "Internacional" category. */
     private boolean isCurrencyAsset() {
         return assetCategory != null
                 && assetCategory.trim().toLowerCase(java.util.Locale.ROOT).startsWith("internacional");
     }
 
-    /** Crypto and currencies can be traded in fractions (up to 8 decimals). */
     private boolean isFractionalAsset() {
         return isCryptoAsset() || isCurrencyAsset();
     }
@@ -623,7 +611,6 @@ public class BuyAssetActivity extends AppCompatActivity {
         return isFractionalAsset() ? CRYPTO_QUANTITY_SCALE : 0;
     }
 
-    /** Step of the +/- buttons: 1 unit, or for fractional assets roughly R$ 100 worth rounded to a power of ten. */
     private BigDecimal quantityStep() {
         if (!isFractionalAsset() || !isValidPrice()) {
             return BigDecimal.ONE;

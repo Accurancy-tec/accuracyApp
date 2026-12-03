@@ -17,10 +17,8 @@ import android.view.animation.DecelerateInterpolator;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/** European roulette wheel (37 pockets) with a fixed pointer at the top. */
 public class RouletteWheelView extends View {
 
-    /** Pockets clockwise from 0, as on a real European wheel. */
     public static final int[] WHEEL_ORDER = {
             0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
             5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
@@ -43,7 +41,6 @@ public class RouletteWheelView extends View {
     private @Nullable Runnable onPocketPassed;
     private int lastPocket = -1;
 
-    /** Called each time a new pocket passes under the pointer while spinning (for the tick sound). */
     public void setOnPocketPassed(@Nullable Runnable listener) {
         onPocketPassed = listener;
     }
@@ -62,7 +59,7 @@ public class RouletteWheelView extends View {
         hubPaint.setColor(Color.parseColor("#0B1424"));
         pointerPaint.setColor(Color.WHITE);
         pointerPaint.setShadowLayer(6f, 0f, 2f, Color.argb(120, 0, 0, 0));
-        setLayerType(LAYER_TYPE_SOFTWARE, null); // shadow of the pointer
+        setLayerType(LAYER_TYPE_SOFTWARE, null);
     }
 
     public static String colorOf(int number) {
@@ -75,7 +72,6 @@ public class RouletteWheelView extends View {
         return animator != null && animator.isRunning();
     }
 
-    /** Spins several turns and stops with {@code number} exactly under the pointer. */
     public void spinTo(int number, @NonNull Runnable onEnd) {
         int index = 0;
         for (int i = 0; i < WHEEL_ORDER.length; i++) if (WHEEL_ORDER[i] == number) index = i;
@@ -117,7 +113,7 @@ public class RouletteWheelView extends View {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int width = MeasureSpec.getSize(widthMeasureSpec);
-        setMeasuredDimension(width, width); // always a square
+        setMeasuredDimension(width, width);
     }
 
     @Override

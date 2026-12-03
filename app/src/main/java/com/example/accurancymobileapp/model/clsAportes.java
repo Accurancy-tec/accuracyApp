@@ -1,11 +1,9 @@
 package com.example.accurancymobileapp.model;
 
-import com.google.gson.annotations.SerializedName;
 
 public class clsAportes {
     private String name_ativo;
     private String categoria_ativo;
-    // Nullable: dividends have no quantity (Gson omits null fields).
     private Double quantidade_aporte;
     private String ativo_aporte;
     private double valor_aporte;
@@ -29,14 +27,12 @@ public class clsAportes {
         id_carteira = idCarteira;
     }
 
-    /** Builds a fixed income application; the server reads the title data (name, rate, maturity) from id_titulo. */
     public static clsAportes paraRendaFixa(int idTitulo, String nomeTitulo, double valor, int idCarteira) {
         clsAportes aporte = new clsAportes("RF-" + idTitulo, nomeTitulo, "Renda Fixa", valor, valor, "Compra", "Único", idCarteira);
         aporte.id_titulo = idTitulo;
         return aporte;
     }
 
-    /** Builds a dividend/JCP/income entry: no quantity and no unit price, only the amount received. */
     public static clsAportes paraDividendo(String ativo, String nome, String categoria, double valor,
                                            String tipoProvento, int idCarteira) {
         clsAportes aporte = new clsAportes(ativo, nome, categoria, 0.0, valor, "Dividendo", "Único", idCarteira);
@@ -53,7 +49,6 @@ public class clsAportes {
         return preco_unitario;
     }
 
-    /** Quoted unit price at the moment of the order (variable income); the server validates it. */
     public void setPrecoUnitario(Double precoUnitario) {
         this.preco_unitario = precoUnitario;
     }

@@ -19,13 +19,8 @@ import com.example.accurancymobileapp.activities.MainPageActivity;
 import com.example.accurancymobileapp.ui.TutorialOverlay;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-/**
- * First-use tour of the main screen: dims the app, points at one element at a time and explains it
- * in a card. Each step may switch the bottom tab first and wait for the element to exist.
- */
 public final class TutorialTour {
 
-    /** One card of the tour. {@code navId} 0 keeps the current tab; {@code alvoId} 0 centers the card. */
     private static final class Passo {
         final String titulo;
         final String texto;
@@ -40,7 +35,6 @@ public final class TutorialTour {
         }
     }
 
-    /** O caminho completo: saldo, carteiras, comprar, vender, histórico e perfil. */
     private static final Passo[] PASSOS = new Passo[]{
             new Passo("Seu patrimônio",
                     "Patrimônio total é o saldo livre somado ao valor atual das carteiras reais. "
@@ -103,7 +97,7 @@ public final class TutorialTour {
     private final boolean registrarVisto;
 
     private int indice;
-    private int geracao;                       // invalidates waits of previous steps
+    private int geracao;
     private @Nullable View alvoAtual;
     private @Nullable View.OnLayoutChangeListener ouvinteLayout;
     private @Nullable OnBackPressedCallback voltarCallback;
@@ -118,12 +112,6 @@ public final class TutorialTour {
         this.overlay = new TutorialOverlay(activity);
     }
 
-    /**
-     * Starts the tour on the main screen.
-     *
-     * @param primeiraVez true when it came from the first access (it is then marked as seen at the
-     *                    end); false when the user asked to see it again.
-     */
     public static void iniciar(Activity atividade, boolean primeiraVez) {
         if (!(atividade instanceof FragmentActivity)) return;
         if (atividade.isFinishing() || atividade.isDestroyed()) return;
@@ -147,7 +135,6 @@ public final class TutorialTour {
         mostrar(0);
     }
 
-    /** Back button skips the tour instead of leaving the app underneath it. */
     private void ouvirVoltar() {
         voltarCallback = new OnBackPressedCallback(true) {
             @Override
@@ -181,7 +168,6 @@ public final class TutorialTour {
         if (passo.navId != 0) abrirSecao(passo.navId);
 
         if (passo.alvoId == 0) {
-            // Centered card; give the tab a moment to appear behind it.
             handler.postDelayed(() -> {
                 if (minhaGeracao != geracao || encerrado) return;
                 overlay.mostrarPasso(novo, PASSOS.length, passo.titulo, passo.texto, null,
@@ -200,7 +186,6 @@ public final class TutorialTour {
             return;
         }
         if (tentativa >= TENTATIVAS_MAX) {
-            // The element never showed up (slow screen, changed layout): explain without pointing.
             overlay.mostrarPasso(indice, PASSOS.length, passo.titulo, passo.texto, null,
                     indice == 0, indice == PASSOS.length - 1);
             return;
@@ -214,7 +199,6 @@ public final class TutorialTour {
         return raiz != null ? raiz.findViewById(id) : null;
     }
 
-    /** Scrolls the target into view when it is cut off, then shows the step. */
     private void garantirVisivel(Passo passo, View alvo, int minhaGeracao) {
         Rect visivel = new Rect();
         boolean enxerga = alvo.getGlobalVisibleRect(visivel);
@@ -271,13 +255,12 @@ public final class TutorialTour {
         handler.removeCallbacksAndMessages(null);
         if (voltarCallback != null) voltarCallback.remove();
         if (registrarVisto) TutorialPrefs.concluir(activity);
-        // Leaves the user on the first tab, where the next steps (add balance, create a wallet) start.
+
         overlay.fechar(() -> {
             if (!activity.isFinishing() && !activity.isDestroyed()) abrirSecao(R.id.nav_home);
         });
     }
 
-    /** Opens a tab of the bar or the profile, which is reached through the "+" menu. */
     private void abrirSecao(@IdRes int secao) {
         if (activity instanceof MainPageActivity) {
             ((MainPageActivity) activity).showSection(secao);

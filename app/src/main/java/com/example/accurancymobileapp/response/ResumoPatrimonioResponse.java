@@ -6,10 +6,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * GET /carteiras/resumo: saldo geral, totais das carteiras reais e das simuladas (separados,
- * para não somar dinheiro de teste ao patrimônio) e cada carteira já calculada.
- */
 public class ResumoPatrimonioResponse extends RespostaSimples {
 
     @SerializedName("saldo_geral")
@@ -47,7 +43,6 @@ public class ResumoPatrimonioResponse extends RespostaSimples {
         return atualizadoEm;
     }
 
-    /** Carteiras reais: entram no patrimônio total junto com o saldo geral. */
     public static class Real {
         @SerializedName("patrimonio_total")
         public double patrimonioTotal;
@@ -67,7 +62,6 @@ public class ResumoPatrimonioResponse extends RespostaSimples {
         public int quantidadeCarteiras;
     }
 
-    /** Carteiras simuladas: dinheiro fictício de cada simulação, mostrado à parte. */
     public static class Simulado {
         @SerializedName("patrimonio_total")
         public double patrimonioTotal;

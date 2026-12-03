@@ -20,10 +20,6 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
 import java.util.Locale;
 
-/**
- * "Sign in with Google" through the Android Credential Manager. It only gets the Google id_token;
- * the API checks it and creates the session.
- */
 public final class GoogleEntrar {
 
     private static final String TAG = "GoogleEntrar";
@@ -31,7 +27,6 @@ public final class GoogleEntrar {
     public interface Resultado {
         void aoObterToken(String idToken);
 
-        /** The person closed the Google card: nothing to show. */
         void aoCancelar();
 
         void aoFalhar(String mensagem);
@@ -39,14 +34,12 @@ public final class GoogleEntrar {
 
     private GoogleEntrar() {}
 
-    /** Só "[16] Cancelled by user." é a pessoa fechando o cartão do Google. */
     private static boolean canceladoPelaPessoa(GetCredentialException erro) {
         if (!(erro instanceof GetCredentialCancellationException)) return false;
         String texto = erro.getMessage() == null ? "" : erro.getMessage().toLowerCase(Locale.ROOT);
         return texto.isEmpty() || texto.contains("cancelled by user") || texto.contains("cancelled by the user");
     }
 
-    /** @param clientIdWeb the WEB OAuth client id (the one the API checks the token against) */
     public static void iniciar(@NonNull Activity activity, @NonNull String clientIdWeb,
                                @NonNull Resultado resultado) {
         GetSignInWithGoogleOption opcao = new GetSignInWithGoogleOption.Builder(clientIdWeb).build();
@@ -72,8 +65,7 @@ public final class GoogleEntrar {
                                         .createFrom(((CustomCredential) credencial).getData());
                                 resultado.aoObterToken(google.getIdToken());
                             } catch (Exception e) {
-                                // createFrom throws a parsing exception on bad data; in googleid 1.1.1 it is
-                                // no longer a declared (checked) exception, so catch broadly.
+
                                 resultado.aoFalhar("Não foi possível ler a resposta do Google.");
                             }
                         } else {
@@ -87,8 +79,7 @@ public final class GoogleEntrar {
                         if (canceladoPelaPessoa(erro)) {
                             resultado.aoCancelar();
                         } else if (erro instanceof GetCredentialCancellationException) {
-                            // O Google também usa "cancelado" quando recusa o app, por exemplo com
-                            // "[16] Account reauth failed": app (pacote + SHA-1) sem cadastro no Google Cloud.
+
                             resultado.aoFalhar("O Google recusou o login neste aparelho."
                                     + " A configuração do app no Google Cloud precisa ser revisada.");
                         } else if (erro instanceof NoCredentialException) {

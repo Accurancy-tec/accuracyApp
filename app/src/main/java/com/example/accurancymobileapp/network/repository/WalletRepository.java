@@ -24,7 +24,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Chamadas de carteira e saldo. Os erros chegam com a mensagem que a API escreveu. */
 public class WalletRepository {
 
     private static final String SEM_CONEXAO = "Sem conexão com o servidor. Verifique a internet e tente de novo.";
@@ -108,7 +107,6 @@ public class WalletRepository {
         });
     }
 
-    /** The API sells the open positions and keeps the operations in the history; a real wallet with fixed income gets 409. */
     public void deletarWallet(int idCarteira, @NonNull WalletCallback callback) {
         apiService.excluirCarteira(idCarteira).enqueue(new Callback<RespostaSimples>() {
             @Override
@@ -132,7 +130,6 @@ public class WalletRepository {
         });
     }
 
-    /** Coloca dinheiro fictício numa carteira simulada; onSuccess recebe o novo saldo da simulação. */
     public void depositarSimulacao(int idCarteira, @NonNull BigDecimal valor, @NonNull WalletCallback callback) {
         Map<String, Object> corpo = new HashMap<>();
         corpo.put("id_carteira", idCarteira);
@@ -183,7 +180,6 @@ public class WalletRepository {
         });
     }
 
-    /** Reads the current balance; onSuccess receives the amount as a plain decimal string. */
     public void buscarSaldo(@NonNull WalletCallback callback) {
         apiService.buscarSaldo().enqueue(new Callback<AdicionarSaldoResponse>() {
             @Override

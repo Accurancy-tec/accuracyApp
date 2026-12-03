@@ -11,10 +11,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Callback que transforma qualquer resultado em aoSucesso ou aoErro(mensagem).
- * Nada é entregue depois que a tela dona (fragment ou activity) foi fechada.
- */
 public abstract class CallbackDaTela<T extends RespostaSimples> implements Callback<T> {
 
     private final Object dono;

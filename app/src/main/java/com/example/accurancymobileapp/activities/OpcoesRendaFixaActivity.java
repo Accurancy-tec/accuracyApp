@@ -40,13 +40,10 @@ import java.util.Locale;
 public class OpcoesRendaFixaActivity extends AppCompatActivity
         implements FiltrosRendaFixaBottomSheet.Listener, InvestirRendaFixaBottomSheet.AoFecharListener {
 
-    /** Optional Intent extra: which group of titles to list (default: all). */
     public static final String EXTRA_FILTRO = "filtro_titulos";
     public static final String FILTRO_BANCARIOS = "BANCARIOS";
     public static final String FILTRO_TESOURO = "TESOURO";
-    /** Optional Intent extra: id of a title whose application card opens as soon as the list loads. */
     public static final String EXTRA_ABRIR_TITULO_ID = "abrir_titulo_id";
-    /** Optional Intent extra: id of a title to scroll to and mark in the list (used by the general search). */
     public static final String EXTRA_DESTACAR_TITULO_ID = "destacar_titulo_id";
 
     private final List<TituloRendaFixa> todosTitulos = new ArrayList<>();
@@ -127,7 +124,7 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
-        // Hearts may have changed elsewhere (Favoritos screen); the server copy wins.
+
         favoritoRepository.carregar(new FavoritoRepository.ListaCallback() {
             @Override
             public void onSuccess(List<FavoritoAtivo> favoritos) {
@@ -168,7 +165,6 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
                 });
     }
 
-    /** Opens the application card of the title requested through EXTRA_ABRIR_TITULO_ID, once. */
     private void abrirTituloPedido() {
         if (tituloParaAbrir == 0) return;
         int procurado = tituloParaAbrir;
@@ -194,7 +190,7 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
         if (getSupportFragmentManager().findFragmentByTag(FiltrosRendaFixaBottomSheet.TAG_FRAGMENT) != null) {
             return;
         }
-        // Offer only the types/indexers that exist in the group currently shown.
+
         List<TituloRendaFixa> doGrupo = new ArrayList<>();
         for (TituloRendaFixa titulo : todosTitulos) {
             if (pertenceAoGrupo(titulo)) {
@@ -231,7 +227,6 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
         return tipo != null && tipo.trim().toLowerCase(Locale.ROOT).startsWith("tesouro");
     }
 
-    /** Applies the group (bank titles or Treasury) and the search text over the loaded titles. */
     private void aplicarFiltros() {
         if (carregandoTitulos) return; // the placeholder rows are showing
         String busca = edtBuscarTitulo == null
@@ -251,7 +246,7 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
             }
             doGrupo.add(titulo);
         }
-        // Filter choices (type, indexer, FGC, IR) and the sort order come last.
+
         List<TituloRendaFixa> filtrados = filtroAtual.aplicar(doGrupo);
         adapter.atualizarLista(filtrados);
 
@@ -281,13 +276,12 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
 
     private PuxarParaAtualizar puxar;
 
-    /** Scrolls to and marks the title a search pointed at, once. */
     private void destacarTituloPedido() {
         if (tituloParaDestacar == 0) return;
         int id = tituloParaDestacar;
         tituloParaDestacar = 0;
         int posicao = adapter.posicaoDe(id);
-        if (posicao < 0) return; // hidden by a filter: nothing to mark
+        if (posicao < 0) return;
         adapter.destacar(id);
         adapter.notifyItemChanged(posicao);
         RecyclerView.LayoutManager gerente = rvTitulosRendaFixa.getLayoutManager();
@@ -299,7 +293,7 @@ public class OpcoesRendaFixaActivity extends AppCompatActivity
     private void carregarTitulosRendaFixa(){
         estadoVazio.setVisibility(View.GONE);
         progressRendaFixa.setVisibility(View.GONE);
-        // When the user pulled to refresh, the pull spinner is already on screen.
+
         if (puxar == null || !puxar.atualizando()) {
             carregandoTitulos = true;
             rvTitulosRendaFixa.setVisibility(View.VISIBLE);

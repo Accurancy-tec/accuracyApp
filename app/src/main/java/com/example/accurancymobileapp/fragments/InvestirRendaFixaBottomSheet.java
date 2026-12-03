@@ -55,12 +55,10 @@ public class InvestirRendaFixaBottomSheet extends BottomSheetDialogFragment {
     @ColorRes private static final int COR_ERRO = R.color.negativo_destaque;
     @ColorRes private static final int COR_AVISO = R.color.texto_fraco;
 
-    /** Optional listener notified after a successful application. */
     public interface AoInvestirListener {
         void aoInvestir();
     }
 
-    /** Implemented by the host activity to redraw its list when the card closes (hearts may have changed). */
     public interface AoFecharListener {
         void aoFecharSheet();
     }
@@ -77,7 +75,7 @@ public class InvestirRendaFixaBottomSheet extends BottomSheetDialogFragment {
 
     private TituloRendaFixa titulo;
     private BigDecimal aplicacaoMinima = BigDecimal.ZERO;
-    /** Balance read from the API; null while loading or when unavailable. */
+
     private BigDecimal saldoDisponivel;
 
     private View conteudo;
@@ -323,7 +321,6 @@ public class InvestirRendaFixaBottomSheet extends BottomSheetDialogFragment {
         return MascaraMonetaria.obterValor(etValor);
     }
 
-    /** Returns the message that blocks the application, or null when the amount is valid. */
     private String validar(BigDecimal valor) {
         if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             return "Informe o valor da aplicação.";

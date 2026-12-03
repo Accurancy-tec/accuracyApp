@@ -8,7 +8,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/** Filter and sort choices applied to the fixed income / Treasury title lists. */
 public class FiltroRendaFixa implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -29,15 +28,12 @@ public class FiltroRendaFixa implements Serializable {
         }
     }
 
-    /** Title type such as "CDB" or "LCI"; null means all. */
     public String tipo;
-    /** Indexer such as "CDI" or "IPCA"; null means all. */
     public String indexador;
     public boolean somenteFgc;
     public boolean somenteIsentoIR;
     public Ordem ordem = Ordem.PADRAO;
 
-    /** Number of active choices, shown as a badge on the filter button. */
     public int quantidadeAtiva() {
         int total = 0;
         if (tipo != null) total++;
@@ -52,14 +48,12 @@ public class FiltroRendaFixa implements Serializable {
         return quantidadeAtiva() > 0;
     }
 
-    /** Type label used by the chips: the title type as stored ("CDB", "LCI", "Tesouro Selic"...). */
     public static String rotuloTipo(TituloRendaFixa titulo) {
         String tipo = titulo.getTipoTitulo();
         if (tipo == null || tipo.trim().isEmpty()) return null;
         return tipo.trim();
     }
 
-    /** Distinct, sorted type labels present in the given titles. */
     public static List<String> tiposDisponiveis(List<TituloRendaFixa> titulos) {
         java.util.TreeSet<String> valores = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         for (TituloRendaFixa titulo : titulos) {
@@ -69,7 +63,6 @@ public class FiltroRendaFixa implements Serializable {
         return new ArrayList<>(valores);
     }
 
-    /** Distinct, sorted indexers present in the given titles. */
     public static List<String> indexadoresDisponiveis(List<TituloRendaFixa> titulos) {
         java.util.TreeSet<String> valores = new java.util.TreeSet<>();
         for (TituloRendaFixa titulo : titulos) {
@@ -89,7 +82,6 @@ public class FiltroRendaFixa implements Serializable {
         return !somenteIsentoIR || titulo.isIsentoIR();
     }
 
-    /** Returns a new list with the accepted titles, sorted by the chosen order. */
     public List<TituloRendaFixa> aplicar(List<TituloRendaFixa> origem) {
         List<TituloRendaFixa> resultado = new ArrayList<>();
         for (TituloRendaFixa titulo : origem) {
@@ -116,7 +108,6 @@ public class FiltroRendaFixa implements Serializable {
         return resultado;
     }
 
-    /** Numeric comparison (ascending or descending) where missing values always go last. */
     private static int compararNumero(BigDecimal a, BigDecimal b, boolean decrescente) {
         if (a == null && b == null) return 0;
         if (a == null) return 1;

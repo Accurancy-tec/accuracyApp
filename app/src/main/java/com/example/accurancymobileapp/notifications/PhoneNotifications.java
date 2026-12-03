@@ -29,11 +29,7 @@ import com.example.accurancymobileapp.model.Notificacao;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Turns the account notifications of the API (operations, recurring contributions, goals reached,
- * support replies) into phone notifications, also when the app is closed. Android runs the check
- * about every 15 minutes (the shortest interval it allows) and may delay it to save battery.
- */
+
 public final class PhoneNotifications {
 
     public static final String CHANNEL_ID = "account_alerts";
@@ -57,7 +53,6 @@ public final class PhoneNotifications {
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
     }
 
-    /** Starts the periodic check (kept across app restarts and reboots) and runs one now. */
     public static void start(@NonNull Context context) {
         createChannel(context);
         Constraints online = new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
@@ -74,7 +69,6 @@ public final class PhoneNotifications {
                 new OneTimeWorkRequest.Builder(NotificationCheckWorker.class).setConstraints(online).build());
     }
 
-    /** On logout: no more checks and the next account starts from its own newest notification. */
     public static void stop(@NonNull Context context) {
         WorkManager.getInstance(context).cancelUniqueWork(PERIODIC_WORK);
         WorkManager.getInstance(context).cancelUniqueWork(NOW_WORK);
@@ -90,7 +84,6 @@ public final class PhoneNotifications {
         return NotificationManagerCompat.from(context).areNotificationsEnabled();
     }
 
-    /** True only the first time, so the permission is asked once. */
     public static boolean shouldAskPermission(@NonNull Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || canPost(context)) return false;
         SharedPreferences p = prefs(context);
@@ -107,7 +100,6 @@ public final class PhoneNotifications {
         prefs(context).edit().putInt(KEY_LAST_ID, id).apply();
     }
 
-    /** Shows the new notifications, newest first; more than a few become one summary. */
     static void show(@NonNull Context context, @NonNull List<Notificacao> fresh) {
         if (fresh.isEmpty() || !canPost(context) || AppVisibility.isAppInForeground()) return;
         createChannel(context);
@@ -159,7 +151,6 @@ public final class PhoneNotifications {
         }
     }
 
-    /** Displays a push received through FCM and records its ID to avoid a later WorkManager duplicate. */
     public static void showPush(@NonNull Context context, String title, String message, String notificationId) {
         if (!canPost(context)) return;
         int id;
@@ -193,7 +184,6 @@ public final class PhoneNotifications {
             NotificationManagerCompat.from(context).notify(1000 + id, builder.build());
             markAsShown(context, id);
         } catch (SecurityException ignored) {
-            // The user may revoke notification permission while a message is being delivered.
         }
     }
 

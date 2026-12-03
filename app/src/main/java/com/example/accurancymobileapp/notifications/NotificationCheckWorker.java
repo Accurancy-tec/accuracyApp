@@ -17,11 +17,6 @@ import java.util.List;
 
 import retrofit2.Response;
 
-/**
- * Background check: reads the latest account notifications and shows on the phone the unread
- * ones it has not shown before. The first run only remembers the newest one, so old notifications
- * do not pop up after installing or signing in.
- */
 public class NotificationCheckWorker extends Worker {
 
     private static final int FETCH = 20;
@@ -40,7 +35,7 @@ public class NotificationCheckWorker extends Worker {
                     .listarNotificacoes(FETCH).execute();
             NotificacoesResponse body = response.body();
             if (!response.isSuccessful() || body == null || !body.ok()) {
-                // 401 is handled by the session; anything else is worth another try later.
+
                 return response.code() == 401 ? Result.success() : Result.retry();
             }
 

@@ -11,7 +11,6 @@ import com.example.accurancymobileapp.adapter.SvgLogoLoader;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/** Asset logo from brapi for B3 tickers; the symbol initials stay when there is no logo. */
 public final class AssetLogo {
 
     private static final Pattern B3_TICKER = Pattern.compile("^[A-Z]{4}[0-9]{1,2}[A-Z]?$");

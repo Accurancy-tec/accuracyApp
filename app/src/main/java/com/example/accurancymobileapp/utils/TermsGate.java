@@ -29,7 +29,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Asks the signed-in user to accept the current Terms of Use and Privacy Policy. */
 public final class TermsGate {
 
     public static final String TERMS_URL = "https://accuracy.site.je/terms.php";
@@ -37,7 +36,6 @@ public final class TermsGate {
 
     private TermsGate() { }
 
-    /** Runs onReady once the terms are accepted, or right away when there is nothing to accept or no answer. */
     public static void check(@NonNull AppCompatActivity activity, @NonNull Runnable onReady) {
         RetrofitClient.getApiService(activity).termsStatus().enqueue(new Callback<TermsStatusResponse>() {
             @Override

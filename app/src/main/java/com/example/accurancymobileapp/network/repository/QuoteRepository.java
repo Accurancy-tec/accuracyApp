@@ -53,7 +53,7 @@ public class QuoteRepository {
                 if (!response.isSuccessful()) {
                     int codigo = response.code();
                     if (codigo == 429) {
-                        // Rate limit of the quote provider: wait a little and try one more time.
+
                         if (!jaTentouNovamente[0]) {
                             jaTentouNovamente[0] = true;
                             final Callback<QuoteResponse> esta = this;
@@ -126,7 +126,7 @@ public class QuoteRepository {
                 if (!response.isSuccessful()) {
                     int codigo = response.code();
                     if (codigo == 429) {
-                        // Rate limit of the quote provider: wait a little and try one more time.
+
                         if (!jaTentouNovamente[0]) {
                             jaTentouNovamente[0] = true;
                             final Callback<StockHistoryResponse> esta = this;
@@ -182,7 +182,6 @@ public class QuoteRepository {
                 && categoria.trim().toLowerCase(java.util.Locale.ROOT).startsWith("cripto");
     }
 
-    // Foreign currencies are stored under the existing "Internacional" category.
     private boolean ehMoeda(String categoria) {
         return categoria != null
                 && categoria.trim().toLowerCase(java.util.Locale.ROOT).startsWith("internacional");

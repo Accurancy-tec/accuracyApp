@@ -72,7 +72,6 @@ public class EmphasisAdapter
                         : "")
         );
 
-        // Valor principal.
         holder.txtValorAtivo.setText(
                 formato.format(aporte.getPreco())
         );
@@ -98,7 +97,6 @@ public class EmphasisAdapter
 
         holder.txtVariacaoAtivo.setVisibility(View.VISIBLE);
 
-// Compra única: mostra o texto em vez da porcentagem.
         if (compraUnica) {
             holder.txtVariacaoAtivo.setText("Compra única");
             holder.txtVariacaoAtivo.setTextColor(
@@ -110,7 +108,6 @@ public class EmphasisAdapter
             return;
         }
 
-// Venda: mostra o tipo da operação em vez da porcentagem.
         if (venda) {
             holder.txtVariacaoAtivo.setText("Venda");
             holder.txtVariacaoAtivo.setTextColor(
@@ -122,7 +119,6 @@ public class EmphasisAdapter
             return;
         }
 
-// Para os investimentos com lucro ou perda, mostra o percentual.
         Double rendimento = aporte.getRendimentoPercentual();
 
         if (rendimento == null

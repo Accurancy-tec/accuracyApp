@@ -96,7 +96,6 @@ public class FormAdicionarSaldoActivity extends AppCompatActivity {
                 selecionarValor(btnValor500, "500,00")
         );
 
-        // Mantém R$ 200 selecionado inicialmente
         selecionarVisual(btnValor200);
     }
 
@@ -309,6 +308,4 @@ public class FormAdicionarSaldoActivity extends AppCompatActivity {
             }
         });
     }
-
-
 }

@@ -25,10 +25,6 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Slide-up card with the filter and sort choices of the fixed income / Treasury lists.
- * The host activity must implement {@link Listener}; the choices are passed as a Serializable.
- */
 public class FiltrosRendaFixaBottomSheet extends BottomSheetDialogFragment {
 
     public static final String TAG_FRAGMENT = "FiltrosRendaFixaBottomSheet";
@@ -42,7 +38,6 @@ public class FiltrosRendaFixaBottomSheet extends BottomSheetDialogFragment {
     @ColorRes private static final int COR_BORDA_SELECIONADO = R.color.link;
     @ColorRes private static final int COR_TEXTO_NORMAL = R.color.text_primary;
 
-    /** Implemented by the activity that owns the list. */
     public interface Listener {
         void aoAplicarFiltros(FiltroRendaFixa filtro);
     }
@@ -113,7 +108,6 @@ public class FiltrosRendaFixaBottomSheet extends BottomSheetDialogFragment {
         chipsCaracteristicas = view.findViewById(R.id.chipsCaracteristicas);
         chipsOrdem = view.findViewById(R.id.chipsOrdem);
 
-        // Single-choice groups: the first chip means "all".
         preencherGrupo(chipsTipo, "Todos", tipos, atual.tipo);
         preencherGrupo(chipsIndexador, "Todos", indexadores, atual.indexador);
 

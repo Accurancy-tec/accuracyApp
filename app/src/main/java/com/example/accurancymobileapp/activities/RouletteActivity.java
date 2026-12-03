@@ -35,10 +35,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Hidden easter egg (three taps on the user's name in the dashboard): a European roulette played
- * with the fictitious general balance. The server draws the number; the wheel only shows it.
- */
+
 public class RouletteActivity extends AppCompatActivity {
 
     private static final String[] BET_LABELS = {"Vermelho", "Preto", "Par", "Ímpar", "1-18", "19-36", "Número"};

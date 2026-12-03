@@ -1,4 +1,3 @@
-
 package com.example.accurancymobileapp.utils;
 
 import android.text.Editable;
@@ -42,29 +41,24 @@ public class MascaraMonetaria implements TextWatcher {
 
         String valorDigitado = s.toString();
 
-        // Mantém somente os números
         String numeros = valorDigitado.replaceAll("[^0-9]", "");
 
         if (numeros.isEmpty()) {
             numeros = "0";
         }
 
-        // Converte os centavos para reais
         BigDecimal valor = new BigDecimal(numeros)
                 .movePointLeft(2);
 
-        // Formata como moeda brasileira
         String valorFormatado = formato.format(valor);
 
         editText.setText(valorFormatado);
 
-        // Mantém o cursor no final
         editText.setSelection(valorFormatado.length());
 
         editando = false;
     }
 
-    // Recupera o valor numérico sem a formatação
     public static BigDecimal obterValor(EditText editText) {
 
         String numeros = editText.getText()

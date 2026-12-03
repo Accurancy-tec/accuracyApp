@@ -58,10 +58,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Início: patrimônio das carteiras reais (com o saldo geral), simulações à parte, atalho para
- * criar carteira, notícias do mercado, evolução do patrimônio e os destaques da carteira.
- */
 public class DashboardFragment extends Fragment {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -89,7 +85,6 @@ public class DashboardFragment extends Fragment {
         super(R.layout.fragment_dashboard);
     }
 
-    // Easter egg: three quick taps on the greeting open the roulette.
     private static final long NAME_TAPS_WINDOW_MS = 1200;
     private final long[] nameTaps = new long[3];
     private int nameTapCount = 0;
@@ -159,7 +154,6 @@ public class DashboardFragment extends Fragment {
 
         configurarPeriodos();
 
-        // Barras piscando onde os números vão aparecer; cada uma some quando o dado chega.
         Esqueleto.iniciar(tvSaldoTotal, tvInvestido, tvSaldoLivre, tvRendimento, tvSaldoDisponivel);
         carregarNome();
         carregarResumo();
@@ -171,7 +165,7 @@ public class DashboardFragment extends Fragment {
     public void onResume() {
         super.onResume();
         ContadorNotificacoes.atualizar(this, sino, badgeNotificacoes);
-        // Depois de adicionar saldo, comprar ou vender, os números mudam: recarrega ao voltar.
+
         if (primeiraRetomada) {
             primeiraRetomada = false;
             return;
@@ -179,7 +173,6 @@ public class DashboardFragment extends Fragment {
         atualizarTudo();
     }
 
-    /** Recarrega números, gráfico e destaques (puxar para atualizar e volta de outra tela). */
     private void atualizarTudo() {
         carregarResumo();
         carregarGrafico(periodo);
@@ -190,7 +183,6 @@ public class DashboardFragment extends Fragment {
         return NumberFormat.getCurrencyInstance(PT_BR).format(valor);
     }
 
-    /** "+R$ 120,00" ou "−R$ 30,00". */
     private static String reaisComSinal(double valor) {
         String texto = reais(Math.abs(valor));
         if (valor > 0.004) return "+" + texto;
@@ -205,8 +197,6 @@ public class DashboardFragment extends Fragment {
     private int cor(int id) {
         return ContextCompat.getColor(requireContext(), id);
     }
-
-    // ---------------------------------------------------------------- resumo
 
     private void carregarResumo() {
         puxar.iniciar();
@@ -278,7 +268,6 @@ public class DashboardFragment extends Fragment {
         if (navegacao != null) navegacao.setSelectedItemId(R.id.nav_wallet);
     }
 
-    // -------------------------------------------------------------- notícias
 
     private void carregarNoticias() {
         tvNoticiasVazio.setVisibility(View.GONE);
@@ -316,7 +305,7 @@ public class DashboardFragment extends Fragment {
         tvNoticiasVazio.setVisibility(View.VISIBLE);
     }
 
-    /** Notícia de portal abre no navegador; notícia da equipe (sem link) abre num cartão. */
+
     private void abrirNoticia(@NonNull Noticia noticia) {
         String url = noticia.getUrl();
         if (url != null && url.startsWith("https://")) {
@@ -335,7 +324,6 @@ public class DashboardFragment extends Fragment {
                 .show();
     }
 
-    // --------------------------------------------------------------- gráfico
 
     private void configurarPeriodos() {
         btn1M.setOnClickListener(v -> trocarPeriodo("1M", btn1M));
@@ -361,7 +349,7 @@ public class DashboardFragment extends Fragment {
     }
 
     private void carregarGrafico(String periodoPedido) {
-        // Esqueleto no lugar do gráfico até o novo período chegar (não ao puxar para atualizar).
+
         if (!puxar.atualizando()) {
             ctvChart.setVisibility(View.INVISIBLE);
             esqueletoGrafico.setVisibility(View.VISIBLE);
@@ -403,11 +391,10 @@ public class DashboardFragment extends Fragment {
         ChartHelper.configurarGraficoEvolucao(ctvChart, datas, valores, periodoMostrado);
     }
 
-    // ------------------------------------------------------------- destaques
 
     private void carregarDestaques(String tipo) {
         tvDestaquesVazio.setVisibility(View.GONE);
-        // Linhas de esqueleto, a menos que o indicador de "puxar para atualizar" já esteja na tela.
+
         if (!puxar.atualizando()) {
             EsqueletoAdapter.mostrar(recyclerInvestimentos, R.layout.item_esqueleto_linha, 3);
         }
@@ -440,9 +427,7 @@ public class DashboardFragment extends Fragment {
         }));
     }
 
-    // ------------------------------------------------------------------ nome
 
-    /** Saudação com o primeiro nome; o último perfil lido aparece na hora enquanto atualiza. */
     private void carregarNome() {
         User conhecido = PerfilCache.obter();
         if (conhecido != null && conhecido.getNome_usuario() != null) {

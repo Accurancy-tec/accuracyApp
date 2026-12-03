@@ -12,9 +12,4 @@ public interface VicoService {
     Call<VicoResponse> getEvolucao(
             @Query("periodo") String periodo
     );
-    @GET("carteiras/distribuicao")
-    Call<VicoResponse> getDistribuicao(
-            @Query("id_carteira") Integer idCarteira
-    );
-
 }

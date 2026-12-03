@@ -44,9 +44,7 @@ public class MarketListActivity extends AppCompatActivity {
 
     private static final String TAG = "MarketListActivity";
     public static final String EXTRA_MARKET_TYPE = "TAG";
-    /** Optional: text already typed in the search box when the list opens. */
     public static final String EXTRA_BUSCA_INICIAL = "busca_inicial";
-    /** Optional: symbol to scroll to and mark once the list loads (used by the general search). */
     public static final String EXTRA_DESTACAR = "destacar_simbolo";
 
     private static final int LIMITE_POR_PAGINA = 20;
@@ -65,7 +63,6 @@ public class MarketListActivity extends AppCompatActivity {
 
     private boolean carregando;
     private boolean temProximaPagina;
-    /** FIIs: a API informa se consegue filtrar por tipo de fundo e ordenar por DY, P/VP e investidores. */
     private boolean filtrosFiiCompletos = true;
 
     private String searchTerm;
@@ -123,8 +120,6 @@ public class MarketListActivity extends AppCompatActivity {
         adapter.habilitarFavoritos(marketType.getDetailCategory(), this::alternarFavorito);
         rvMarket.setAdapter(adapter);
 
-        // Opened from the general search: the box already holds the symbol (set before the watcher
-        // exists, so it does not trigger a second request) and that row gets marked after loading.
         String buscaInicial = getIntent().getStringExtra(EXTRA_BUSCA_INICIAL);
         if (buscaInicial != null && !buscaInicial.trim().isEmpty()) {
             searchTerm = buscaInicial.trim();
@@ -288,9 +283,7 @@ public class MarketListActivity extends AppCompatActivity {
         carregando = true;
         atualizarControles();
 
-        // A mark from a search lasts until the person changes the list.
         if (destacarPendente == null) adapter.destacar(null);
-        // Placeholder rows, unless the pull-to-refresh spinner is already showing.
         if (!puxar.atualizando()) {
             EsqueletoAdapter.mostrar(rvMarket, R.layout.item_esqueleto_linha, 8);
         }

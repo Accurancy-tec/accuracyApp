@@ -18,7 +18,6 @@ import com.example.accurancymobileapp.utils.TempoRelativo;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Lista de notificações: as não lidas ficam destacadas e com um ponto azul. */
 public class NotificacaoAdapter extends RecyclerView.Adapter<NotificacaoAdapter.Linha> {
 
     public interface AoTocar {

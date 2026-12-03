@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Results of the general search: a header per category, a row per product, shimmer rows while loading. */
 public class BuscaGeralAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public interface Ouvinte {
@@ -70,7 +69,7 @@ public class BuscaGeralAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             }
         }
         if (carregando) {
-            // Nothing yet: a few rows; something already shown: one row saying "more is coming".
+
             int linhas = secoes.isEmpty() ? 4 : 1;
             for (int i = 0; i < linhas; i++) itens.add(new Item(TIPO_ESQUELETO, null, null, null));
         }
@@ -150,7 +149,7 @@ public class BuscaGeralAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         String indexador = vazioPara(t.getIndexador(), "");
         l.subtitulo.setText(indexador.isEmpty() ? tipo : tipo + " · " + indexador);
         SiglaIcone.aplicarSeSimbolo(l.icone, item.secao.tesouro ? "TD" : "RF", R.drawable.ic_ativo_placeholder);
-        SvgLogoLoader.carregar(null, l.icone); // forget a logo that a recycled row may still be loading
+        SvgLogoLoader.carregar(null, l.icone);
 
         BigDecimal rentabilidade = t.getRentabilidade();
         if (rentabilidade != null) {

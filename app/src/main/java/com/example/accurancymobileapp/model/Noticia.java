@@ -4,7 +4,6 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Notícia de mercado (portais por RSS) ou publicada pela equipe Accuracy. */
 public class Noticia {
 
     @SerializedName("id")
@@ -22,7 +21,6 @@ public class Noticia {
     @SerializedName("fonte")
     private String fonte;
 
-    /** Link da matéria; null nas notícias da equipe. */
     @SerializedName("url")
     private String url;
 

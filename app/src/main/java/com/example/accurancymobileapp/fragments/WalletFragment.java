@@ -51,10 +51,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * A wallet: net worth and result calculated by the API, actions (invest, deposit in the
- * simulation, rename, delete), the assets it holds now and the operations registered in it.
- */
 public class WalletFragment extends Fragment {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -138,7 +134,7 @@ public class WalletFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // Volta de uma compra, venda ou dividendo: os números e a lista mudaram.
+
         if (primeiraRetomada) {
             primeiraRetomada = false;
             return;
@@ -169,7 +165,6 @@ public class WalletFragment extends Fragment {
         return ContextCompat.getColor(requireContext(), id);
     }
 
-    // ---------------------------------------------------------------- resumo
 
     private void carregarResumo() {
         puxar.iniciar();
@@ -222,8 +217,6 @@ public class WalletFragment extends Fragment {
         tvInvestido.setText(reais(dados.getTotalInvestido()));
         tvSaldoLivre.setText(reais(dados.getSaldoLivre()));
 
-        // Na simulação o resultado compara o patrimônio com o dinheiro depositado nela;
-        // na carteira real, o valor de mercado com o custo dos ativos.
         BigDecimal resultado = simulada ? dados.getResultadoSimulacao() : dados.getLucroPrejuizo();
         BigDecimal rentabilidade = simulada ? dados.getRentabilidadeSimulacao() : dados.getRentabilidadePercentual();
         boolean temBase = simulada ? dados.getCapitalSimulado().signum() > 0 : dados.getTotalInvestido().signum() > 0;
@@ -256,8 +249,6 @@ public class WalletFragment extends Fragment {
         Esqueleto.parar(tvValor, tvInvestido, tvSaldoLivre, tvResultado);
         if (showingPositions) showList();
     }
-
-    // ------------------------------------------------------------ operações
 
     private void carregarOperacoes() {
         if (!carregouOperacoes && !puxar.atualizando()) {
@@ -307,7 +298,6 @@ public class WalletFragment extends Fragment {
         }
     }
 
-    /** Assets held now (sold ones only show up in the operations) or every operation of the wallet. */
     private void showList() {
         if (showingPositions) {
             if (carteira == null) return;
@@ -350,9 +340,6 @@ public class WalletFragment extends Fragment {
         tvQuantidade.setText(hora.isEmpty() ? quantity : quantity + " · atualizado às " + hora);
     }
 
-    // --------------------------------------------------------------- ações
-
-    /** Vai para Aportes com esta carteira já escolhida para a próxima compra. */
     private void irInvestir() {
         CarteiraEmFoco.definir(requireContext(), idCarteira);
         Aviso.makeText(requireContext(), simulada

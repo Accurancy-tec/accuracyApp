@@ -31,10 +31,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Aba Carteira: patrimônio das carteiras reais (simulações à parte), as carteiras em grade
- * e o atalho para criar uma nova. Tudo vem de /carteiras/resumo.
- */
 public class CriarWalletFragment extends Fragment {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -78,7 +74,7 @@ public class CriarWalletFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // Também cobre a volta do formulário de nova carteira e da tela de uma carteira.
+
         carregarCarteiras();
     }
 

@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A device (or browser) where the account is open, as returned by auth/sessoes. */
 public class DeviceSession {
 
     @SerializedName("id_sessao")
@@ -11,7 +10,6 @@ public class DeviceSession {
     @SerializedName("dispositivo")
     private String deviceName;
 
-    /** "Android", "Site" or null for old logins. */
     @SerializedName("plataforma")
     private String platform;
 
@@ -21,7 +19,6 @@ public class DeviceSession {
     @SerializedName("ultimo_uso_em")
     private String lastUsedAt;
 
-    /** The device that made the request. */
     @SerializedName("atual")
     private boolean current;
 

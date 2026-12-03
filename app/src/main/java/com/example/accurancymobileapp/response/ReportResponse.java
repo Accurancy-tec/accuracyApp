@@ -5,7 +5,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** GET relatorios/resumo: account numbers, notes and the Accuracy assistant's analysis. */
 public class ReportResponse extends RespostaSimples {
 
     @SerializedName("periodo") public Period period;

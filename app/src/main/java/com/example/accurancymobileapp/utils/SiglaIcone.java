@@ -1,6 +1,5 @@
 package com.example.accurancymobileapp.utils;
-
-import android.content.Context;
+;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -18,17 +17,12 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 import com.example.accurancymobileapp.R;
 
-/**
- * Icon used by the asset rows when there is no logo: the first two letters of the symbol
- * (WDOZ26 -> "WD", PETR4 -> "PE", BTC -> "BT"). Without any letter or digit the old icon stays.
- */
 public final class SiglaIcone {
 
     private static final Pattern PARECE_SIMBOLO = Pattern.compile("^[A-Z0-9.\\-=^]{2,12}$");
 
     private SiglaIcone() { }
 
-    /** First two letters/digits of the symbol in upper case, or null when it has none. */
     @Nullable
     public static String sigla(@Nullable String simbolo) {
         if (simbolo == null) return null;
@@ -40,7 +34,6 @@ public final class SiglaIcone {
         return sigla.length() == 0 ? null : sigla.toString().toUpperCase(Locale.ROOT);
     }
 
-    /** Shows the initials of the symbol, or the placeholder icon when there are none. */
     public static void aplicar(@NonNull ImageView imageView, @Nullable String simbolo, @DrawableRes int placeholder) {
         String sigla = sigla(simbolo);
         if (sigla == null) {
@@ -50,16 +43,11 @@ public final class SiglaIcone {
         }
     }
 
-    /**
-     * Same as {@link #aplicar}, but only for texts that look like a ticker (upper case, no spaces):
-     * names such as "CDB Banco X" keep the placeholder icon.
-     */
     public static void aplicarSeSimbolo(@NonNull ImageView imageView, @Nullable String texto, @DrawableRes int placeholder) {
         String limpo = texto == null ? null : texto.trim();
         aplicar(imageView, limpo != null && PARECE_SIMBOLO.matcher(limpo).matches() ? limpo : null, placeholder);
     }
 
-    /** Draws the initials centered; it scales with the ImageView (fitCenter) so it stays sharp. */
     private static final class SiglaDrawable extends Drawable {
         private static final int TAMANHO = 96;
         private final String texto;

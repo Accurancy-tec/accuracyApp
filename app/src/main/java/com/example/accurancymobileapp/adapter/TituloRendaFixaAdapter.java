@@ -23,12 +23,11 @@ import java.util.List;
 import java.util.Locale;
 
 public class TituloRendaFixaAdapter extends RecyclerView.Adapter<TituloRendaFixaAdapter.TituloViewHolder>  {
-    /** Called when the user taps a title card. */
+
     public interface OnTituloClickListener {
         void onTituloClick(TituloRendaFixa titulo);
     }
 
-    /** Called when the user taps the heart of a title card. */
     public interface OnFavoritoClickListener {
         void onFavoritoClick(TituloRendaFixa titulo, int posicao);
     }
@@ -52,17 +51,14 @@ public class TituloRendaFixaAdapter extends RecyclerView.Adapter<TituloRendaFixa
     private final NumberFormat formatoMoeda =
             NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
-    /** Highest row position that already played its entrance animation. */
     private int ultimaPosicaoAnimada = -1;
 
     private int idDestacado = 0;
 
-    /** Marks the card of this title (a search opened the list for it); 0 clears the mark. */
     public void destacar(int idTitulo) {
         this.idDestacado = idTitulo;
     }
 
-    /** Position of the title with this id, or -1. */
     public int posicaoDe(int idTitulo) {
         for (int i = 0; i < titulos.size(); i++) {
             if (titulos.get(i).getIdTitulo() == idTitulo) return i;
@@ -151,7 +147,7 @@ public class TituloRendaFixaAdapter extends RecyclerView.Adapter<TituloRendaFixa
                 int posicaoAtual = holder.getBindingAdapterPosition();
                 if (posicaoAtual == RecyclerView.NO_POSITION) return;
                 favoritoListener.onFavoritoClick(titulos.get(posicaoAtual), posicaoAtual);
-                // The repository flips the cache right away, so the heart can redraw now.
+
                 FavoritoUi.aplicarComAnimacao(holder.btnFavoritoTitulo,
                         FavoritosCache.contem(titulo.getSimboloFavorito(), TituloRendaFixa.CATEGORIA_FAVORITO));
             });
@@ -171,7 +167,7 @@ public class TituloRendaFixaAdapter extends RecyclerView.Adapter<TituloRendaFixa
             ultimaPosicaoAnimada = position;
             AnimacaoUtils.entradaItemLista(holder.itemView, position);
         } else {
-            // Recycled row scrolling back into view: make sure it is fully visible.
+
             holder.itemView.animate().cancel();
             holder.itemView.setAlpha(1f);
             holder.itemView.setTranslationY(0f);

@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** One favorite asset as returned by favoritos/listar. */
 public class FavoritoAtivo {
 
     @SerializedName("simbolo_ativo")

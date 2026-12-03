@@ -57,9 +57,9 @@ public class HistoricAdapter extends RecyclerView.Adapter<HistoricAdapter.Aporte
         holder.txtNomeAtivo.setText(textoOuPadrao(aporte.getNameAtivo(), textoOuPadrao(aporte.getAtivoAporte(), "Ativo")));
         if (aporte.isRendaFixa()) {
             SiglaIcone.aplicarSeSimbolo(holder.txtIconAtivo, aporte.getAtivoAporte(), R.drawable.ic_ativo_placeholder);
-            SvgLogoLoader.carregar(null, holder.txtIconAtivo); // a recycled row must not get a late logo
+            SvgLogoLoader.carregar(null, holder.txtIconAtivo);
         } else {
-            // Same logo as Aportes and the dashboard highlights (initials when there is none).
+
             AssetLogo.show(holder.txtIconAtivo, aporte.getAtivoAporte());
         }
         holder.txtVariacaoAtivo.setText(textoOuPadrao(aporte.getTipoAporte(), "Movimentação"));
@@ -82,7 +82,7 @@ public class HistoricAdapter extends RecyclerView.Adapter<HistoricAdapter.Aporte
     }
 
     private String montarSubtitulo(Aporte aporte) {
-        // For fixed income, quantity equals the amount applied, so show the rate and maturity instead.
+
         if (aporte.isRendaFixa()) {
             return AporteDetalhes.subtituloRendaFixa(aporte);
         }
@@ -106,7 +106,7 @@ public class HistoricAdapter extends RecyclerView.Adapter<HistoricAdapter.Aporte
         try {
             return LocalDate.parse(valor).format(formatoData);
         } catch (Exception ignored) {
-            // Não derruba a tela se a API retornar uma data fora do formato ISO.
+
             return valor;
         }
     }
@@ -129,7 +129,7 @@ public class HistoricAdapter extends RecyclerView.Adapter<HistoricAdapter.Aporte
 
         public AporteViewHolder(@NonNull View itemView) {
             super(itemView);
-            // item_investiment.xml define txtIconAtivo como ImageView.
+
             txtIconAtivo = itemView.findViewById(R.id.txtIconAtivo);
             txtNomeAtivo = itemView.findViewById(R.id.txtNomeAtivo);
             txtSubtituloAtivo = itemView.findViewById(R.id.txtSubtituloAtivo);

@@ -37,7 +37,7 @@ public final class SvgLogoLoader {
         if (imageView == null) return;
         String limpa = url == null ? null : url.trim();
         imageView.setTag(limpa);
-        if (limpa == null || limpa.isEmpty()) return; // o adapter já definiu o placeholder
+        if (limpa == null || limpa.isEmpty()) return;
 
         Bitmap guardado = CACHE.get(limpa);
         if (guardado != null) {

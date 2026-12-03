@@ -34,7 +34,6 @@ import java.util.Map;
 
 import retrofit2.Call;
 
-/** Avisos da conta (operações, metas, respostas da equipe) com marcação de lidas. */
 public class NotificacoesActivity extends AppCompatActivity {
 
     private static final int LIMITE = 50;
@@ -155,7 +154,6 @@ public class NotificacoesActivity extends AppCompatActivity {
         tvResumo.setVisibility(View.VISIBLE);
     }
 
-    /** Tocar numa notificação não lida marca só ela; a tela muda na hora e a API confirma depois. */
     private void abrir(@NonNull Notificacao notificacao, int posicao) {
         if (notificacao.isLida()) return;
         notificacao.setLida(true);

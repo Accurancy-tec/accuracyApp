@@ -28,7 +28,6 @@ public class EspacamentoCarteiras extends RecyclerView.ItemDecoration {
 
         int coluna = position % 2;
 
-        // Espaçamento horizontal entre as duas colunas
         if (coluna == 0) {
             outRect.left = 0;
             outRect.right = espacamentoHorizontal / 2;
