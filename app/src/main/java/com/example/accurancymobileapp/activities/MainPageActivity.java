@@ -47,6 +47,9 @@ public class MainPageActivity extends AppCompatActivity {
     private View moreMenu, moreMenuScrim;
     private @IdRes int currentSection = 0;
     private OnBackPressedCallback backCallback;
+    private boolean termsFlowReady;
+    private boolean firstUseTutorialRequested;
+    private boolean firstUseTutorialStarted;
     // Android 13+ asks before an app can show notifications on the phone.
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -83,24 +86,50 @@ public class MainPageActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             showSection(R.id.nav_home);
 
-            // The terms come first; then, on the first access after creating the account,
-            // the tutorial walks the user through the app.
-            TermsGate.check(this, () -> {
-                if (!TutorialPrefs.pendente(this) && PhoneNotifications.shouldAskPermission(this)) {
-                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
-                }
-                if (TutorialPrefs.pendente(this)) {
-                    findViewById(R.id.main).postDelayed(() -> {
-                        if (!isFinishing() && !isDestroyed()) {
-                            TutorialTour.iniciar(this, true);
-                        }
-                    }, 900L);
-                }
-            });
+            // Finish the terms flow before opening any first-use UI.
+            TermsGate.check(this, this::continueAfterTerms);
         } else {
             currentSection = savedInstanceState.getInt(STATE_SECTION, R.id.nav_home);
             if (currentSection == R.id.nav_profile) markProfileSelected();
         }
+    }
+
+    private void continueAfterTerms() {
+        termsFlowReady = true;
+        if (TutorialPrefs.pendente(this)) {
+            firstUseTutorialRequested = true;
+            tryStartFirstUseTutorial();
+            return;
+        }
+
+        if (PhoneNotifications.shouldAskPermission(this)) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) tryStartFirstUseTutorial();
+    }
+
+    private void tryStartFirstUseTutorial() {
+        if (!termsFlowReady || !firstUseTutorialRequested || firstUseTutorialStarted
+                || isFinishing() || isDestroyed() || !hasWindowFocus()) {
+            return;
+        }
+
+        View root = findViewById(R.id.main);
+        if (root == null) return;
+
+        root.postDelayed(() -> {
+            if (firstUseTutorialStarted || !termsFlowReady || !firstUseTutorialRequested
+                    || isFinishing() || isDestroyed() || !hasWindowFocus()) {
+                return;
+            }
+            firstUseTutorialStarted = true;
+            TutorialTour.iniciar(this, true);
+        }, 350L);
     }
 
     @Override
