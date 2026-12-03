@@ -61,6 +61,7 @@ android {
 
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-process:2.11.1")
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-messaging")
     implementation("androidx.credentials:credentials:1.3.0")
@@ -90,7 +91,6 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation("com.github.bumptech.glide:glide:4.16.0")
-    // Periodic background check that turns new account notifications into phone notifications.
     implementation("androidx.work:work-runtime:2.10.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     implementation("com.caverock:androidsvg-aar:1.4")
