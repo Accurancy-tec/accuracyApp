@@ -32,7 +32,6 @@ public enum MarketType {
         return detailCategory;
     }
 
-    /** Crypto and currency markets share a simple catalog: only rank/name sorting, no volume. */
     public boolean isCatalogoSimples() {
         return this == CRIPTO || this == MOEDAS;
     }

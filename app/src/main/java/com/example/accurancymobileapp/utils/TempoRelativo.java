@@ -15,7 +15,6 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 
-/** Datas da API escritas do jeito que as pessoas falam: "agora", "há 5 min", "ontem, 14:20". */
 public final class TempoRelativo {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -26,11 +25,6 @@ public final class TempoRelativo {
 
     private TempoRelativo() {}
 
-    /**
-     * Aceita "2026-11-25T14:03:00Z" e "2026-11-25 14:03:00[.ffffff]". Colunas sem fuso vêm do
-     * banco em UTC (fuso do servidor), então as duas formas são convertidas para Brasília.
-     * Texto que não for data volta null.
-     */
     @Nullable
     public static ZonedDateTime interpretar(@Nullable String texto) {
         if (texto == null || texto.trim().isEmpty()) return null;
@@ -68,7 +62,6 @@ public final class TempoRelativo {
         return quando.format(DATA_COMPLETA);
     }
 
-    /** "14:20", para "atualizado às 14:20". */
     public static String hora(@Nullable String texto) {
         ZonedDateTime quando = interpretar(texto);
         return quando == null ? "" : quando.format(HORA);

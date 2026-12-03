@@ -5,12 +5,6 @@ import android.content.SharedPreferences;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-/**
- * Tema do aplicativo (claro ou escuro), escolhido no card "Aparência" do perfil.
- *
- * Fica num arquivo de preferências próprio: sair da conta não deve trocar o tema.
- * O padrão é o escuro, que é a identidade visual original do Accuracy.
- */
 public final class TemaApp {
 
     private static final String PREFERENCIAS = "aparencia_prefs";
@@ -28,14 +22,12 @@ public final class TemaApp {
         return CLARO.equals(prefs(contexto).getString(CHAVE_TEMA, ESCURO));
     }
 
-    /** Aplica o tema salvo. Chamado ao abrir o app, antes da primeira tela. */
     public static void aplicarSalvo(Context contexto) {
         AppCompatDelegate.setDefaultNightMode(claroAtivo(contexto)
                 ? AppCompatDelegate.MODE_NIGHT_NO
                 : AppCompatDelegate.MODE_NIGHT_YES);
     }
 
-    /** Troca entre claro e escuro; as telas abertas são recriadas com a nova paleta. */
     public static void alternar(Context contexto) {
         prefs(contexto).edit().putString(CHAVE_TEMA, claroAtivo(contexto) ? ESCURO : CLARO).apply();
         aplicarSalvo(contexto);

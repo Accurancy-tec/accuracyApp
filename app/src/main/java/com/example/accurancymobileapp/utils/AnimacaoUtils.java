@@ -12,11 +12,6 @@ import android.widget.TextView;
 
 import java.util.Locale;
 
-/**
- * Small, consistent animations used by the app screens: soft entrance, press feedback,
- * validation shake and a balance count-up. All of them are short (under 400 ms) and skip
- * silently when the view is not attached anymore.
- */
 public final class AnimacaoUtils {
 
     private static final long DURACAO_ENTRADA = 320L;
@@ -29,14 +24,13 @@ public final class AnimacaoUtils {
         return valor * view.getResources().getDisplayMetrics().density;
     }
 
-    /** Fades the views in while sliding them up a few dp, one after another. */
     public static void entradaEmCascata(View... views) {
         long atraso = 0L;
         for (View view : views) {
             if (view == null) {
                 continue;
             }
-            // Keep the alpha the view already had (e.g. 0.5 for a disabled button).
+
             final float alphaFinal = view.getAlpha();
             view.setAlpha(0f);
             view.setTranslationY(dp(view, 14));
@@ -51,7 +45,6 @@ public final class AnimacaoUtils {
         }
     }
 
-    /** Entrance for a list row; only the first rows are staggered so scrolling never feels slow. */
     public static void entradaItemLista(View item, int posicao) {
         item.animate().cancel();
         item.setAlpha(0f);
@@ -65,7 +58,6 @@ public final class AnimacaoUtils {
                 .start();
     }
 
-    /** Slightly shrinks the view while it is pressed. The click is still delivered normally. */
     @SuppressLint("ClickableViewAccessibility")
     public static void efeitoPressionar(View view) {
         view.setOnTouchListener((v, evento) -> {
@@ -85,7 +77,6 @@ public final class AnimacaoUtils {
         });
     }
 
-    /** Quick horizontal shake used when an input is invalid. */
     public static void tremer(View view) {
         ObjectAnimator animador = ObjectAnimator.ofFloat(view, View.TRANSLATION_X,
                 0f, -dp(view, 8), dp(view, 8), -dp(view, 5), dp(view, 5), 0f);
@@ -94,7 +85,6 @@ public final class AnimacaoUtils {
         animador.start();
     }
 
-    /** Pop animation used to confirm a successful operation. */
     public static void destacar(View view) {
         view.setScaleX(0.92f);
         view.setScaleY(0.92f);
@@ -102,7 +92,6 @@ public final class AnimacaoUtils {
                 .setInterpolator(new OvershootInterpolator(3f)).start();
     }
 
-    /** Heart "pop" used when an asset is favorited. */
     public static void pulsar(View view) {
         view.animate().cancel();
         view.setScaleX(0.6f);
@@ -111,7 +100,6 @@ public final class AnimacaoUtils {
                 .setInterpolator(new OvershootInterpolator(4f)).start();
     }
 
-    /** Counts a money value up to its final amount (e.g. the available balance). */
     public static void contarAte(TextView texto, double valorFinal, String prefixo) {
         ValueAnimator animador = ValueAnimator.ofFloat(0f, (float) valorFinal);
         animador.setDuration(650L);

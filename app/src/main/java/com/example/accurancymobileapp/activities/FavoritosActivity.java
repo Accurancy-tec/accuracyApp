@@ -33,11 +33,9 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The user's favorite assets, with a category filter, tap to open and heart to remove. */
 public class FavoritosActivity extends AppCompatActivity {
 
     private static final String[] ROTULOS = {"Todos", "Ações", "FIIs", "Cripto", "Futuros", "Moedas", "Renda fixa"};
-    // Category stored by the API for each chip (null = all).
     private static final String[] CATEGORIAS = {null, "Ações", "FIIs", "Cripto", "Futuros", "Internacional", "Renda Fixa"};
 
     private FavoritoRepository repositorio;
@@ -206,7 +204,6 @@ public class FavoritosActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    /** Fixed income favorites are stored as RF-<id>; open the list with that title's card. */
     private void abrirTituloRendaFixa(FavoritoAtivo favorito) {
         String simbolo = favorito.getSimbolo() == null ? "" : favorito.getSimbolo().trim();
         int id = 0;

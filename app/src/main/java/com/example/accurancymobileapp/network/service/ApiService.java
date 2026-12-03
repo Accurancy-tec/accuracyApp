@@ -1,6 +1,5 @@
 package com.example.accurancymobileapp.network.service;
 
-import com.example.accurancymobileapp.model.AdicionarSaldoRequest;
 import com.example.accurancymobileapp.model.NovaCarteiraRequest;
 import com.example.accurancymobileapp.model.User;
 import com.example.accurancymobileapp.model.clsAportes;
@@ -29,7 +28,6 @@ import com.example.accurancymobileapp.response.SessionsResponse;
 import com.example.accurancymobileapp.response.StockHistoryResponse;
 import com.example.accurancymobileapp.response.TitulosRendaFixaResponse;
 
-import java.math.BigDecimal;
 import java.util.Map;
 
 import okhttp3.MultipartBody;
@@ -53,7 +51,6 @@ public interface ApiService {
     @POST("auth/refresh")
     Call<LoginResponse> refreshToken(@Body Map<String, String> body);
 
-    // ---- E-mail verification and Google sign-in (no token needed) ----
 
     @POST("auth/verify-email")
     Call<PerfilResponse> verificarEmail(@Body Map<String, String> body);
@@ -67,41 +64,31 @@ public interface ApiService {
     @POST("auth/loginGoogle")
     Call<LoginResponse> loginGoogle(@Body Map<String, String> body);
 
-    // ---- Forgot password (no token needed) ----
-
-    /** Body: email_usuario. The answer is the same whether or not the account exists. */
     @POST("auth/recuperarSenha")
     Call<PerfilResponse> recuperarSenha(@Body Map<String, String> body);
 
-    /** Body: email_usuario, codigo and nova_senha. Signs the account out everywhere. */
     @POST("auth/redefinirSenha")
     Call<PerfilResponse> redefinirSenha(@Body Map<String, String> body);
 
-    // ---- Connected devices (token needed) ----
 
     @POST("auth/sessoes")
     Call<SessionsResponse> listarSessoes();
 
-    /** Body: id_sessao. */
     @POST("auth/sessaoEncerrar")
     Call<SessionsResponse> encerrarSessao(@Body Map<String, Object> corpo);
 
-    /** Body: manter_atual (true keeps this device signed in). */
     @POST("auth/sessoesEncerrar")
     Call<SessionsResponse> encerrarSessoes(@Body Map<String, Object> corpo);
 
-    /** Logout. Body: refresh_token. Works even after the access token expired. */
     @POST("auth/sair")
     Call<RespostaSimples> sair(@Body Map<String, String> corpo);
 
-    /** Whether the user still has to accept the current Terms of Use and Privacy Policy. */
     @POST("auth/termos")
     Call<TermsStatusResponse> termsStatus();
 
     @POST("auth/aceitar-termos")
     Call<RespostaSimples> acceptTerms();
 
-    // ---- Profile (token needed) ----
 
     @POST("auth/perfilObter")
     Call<PerfilResponse> perfilObter();
@@ -130,12 +117,6 @@ public interface ApiService {
 
     @POST("aportes/registrar-aporte")
     Call<ApiResponse> registerAporte(@Body clsAportes aporte);
-
-    @GET("aportes/buscar-aportes")
-    Call<ApiResponse> getAportes(
-            @Query("limite") Integer limite,
-            @Query("id_carteira") int idCarteira
-    );
 
     @GET("aportes/buscar-aportes")
     Call<AporteResponse> buscarAportes(@Query("id_carteira") int idCarteira);
@@ -280,7 +261,6 @@ public interface ApiService {
             @Query("id_carteira") int idCarteira
     );
 
-    /** Body: id_carteira, nome_carteira (up to 60 characters). */
     @POST("carteiras/renomear-carteira")
     Call<RespostaSimples> renameWallet(@Body Map<String, Object> body);
 
@@ -289,11 +269,9 @@ public interface ApiService {
             @Query("valor")String valor
     );
 
-    /** Current balance of the logged user (same payload shape as adicionar-saldo). */
     @GET("carteiras/saldo")
     Call<AdicionarSaldoResponse> buscarSaldo();
 
-    // ---- Notificações ----
 
     @GET("notificacoes/listar")
     Call<NotificacoesResponse> listarNotificacoes(@Query("limite") int limite);
@@ -301,15 +279,12 @@ public interface ApiService {
     @GET("notificacoes/contador")
     Call<NotificacoesResponse> contarNotificacoes();
 
-    /** Corpo com "id_notificacao" marca uma; corpo vazio marca todas. */
     @POST("notificacoes/marcar-lidas")
     Call<NotificacoesResponse> marcarNotificacoesLidas(@Body Map<String, Object> corpo);
 
-    /** Registers the FCM token against the session represented by the current JWT. */
     @POST("notificacoes/registrar-dispositivo")
     Call<ResponseBody> registerFcmToken(@Body Map<String, String> body);
 
-    // ---- Fale com a equipe ----
 
     @POST("auth/perguntaEnviar")
     Call<RespostaSimples> enviarPergunta(@Body Map<String, String> corpo);
@@ -317,36 +292,25 @@ public interface ApiService {
     @POST("auth/perguntaListar")
     Call<PerguntasResponse> listarPerguntas();
 
-    // ---- Patrimônio e simulações ----
-
-    /** Saldo geral, totais (reais e simuladas separados) e cada carteira calculada. */
     @GET("carteiras/resumo")
     Call<ResumoPatrimonioResponse> resumoPatrimonio(@Query("id_carteira") Integer idCarteira);
 
-    /** Corpo: id_carteira e valor. Só para carteiras simuladas. */
     @POST("carteiras/depositar-simulacao")
     Call<DepositoSimulacaoResponse> depositarSimulacao(@Body Map<String, Object> corpo);
 
-    // ---- Notícias (públicas) ----
 
     @GET("noticias/listar")
     Call<NoticiasResponse> listarNoticias(@Query("limite") int limite);
 
-    // ---- Relatório ----
-
-    /** Account numbers for the last N days (1 to 365), notes and the assistant's analysis. */
     @GET("relatorios/resumo")
     Call<ReportResponse> report(@Query("dias") int days);
 
-    /** Roulette easter egg: spins with the general (fictitious) balance. */
     @POST("carteiras/roleta")
     Call<RouletteResponse> spinRoulette(@Body Map<String, Object> body);
 
-    /** General balance and the totals of the user's spins. */
     @GET("carteiras/roleta")
     Call<RouletteResponse> rouletteStats();
 
-    /** Video trails of the site (the same courses, progress and quiz). */
     @GET("cursos/trilhas")
     Call<CoursesResponse> courseTrails();
 
@@ -356,14 +320,12 @@ public interface ApiService {
     @GET("cursos/progresso")
     Call<CoursesResponse> trailProgress(@Query("id_trilha") int trailId);
 
-    /** Body: {id_atividade, percentual_progresso, ultima_posicao_segundos}. */
     @POST("cursos/salvar-progresso")
     Call<RespostaSimples> saveLessonProgress(@Body Map<String, Object> body);
 
     @GET("cursos/quiz")
     Call<CoursesResponse> trailQuiz(@Query("id_trilha") int trailId);
 
-    /** Body: {question_id, option}. */
     @POST("cursos/responder-quiz")
     Call<CoursesResponse.QuizAnswer> answerQuiz(@Body Map<String, Object> body);
 }

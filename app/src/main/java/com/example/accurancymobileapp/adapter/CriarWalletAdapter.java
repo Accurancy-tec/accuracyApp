@@ -18,7 +18,6 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-/** Cartões da aba Carteira: patrimônio, resultado e meta de cada carteira, calculados pela API. */
 public class CriarWalletAdapter extends RecyclerView.Adapter<CriarWalletAdapter.WalletViewHolder> {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -43,7 +42,6 @@ public class CriarWalletAdapter extends RecyclerView.Adapter<CriarWalletAdapter.
         Wallet wallet = listaWallets.get(position);
         boolean simulada = wallet.isSimulada();
 
-        // Na simulação o resultado é sobre o dinheiro depositado nela; na real, sobre o investido.
         BigDecimal rentabilidade = simulada ? wallet.getRentabilidadeSimulacao() : wallet.getRentabilidadePercentual();
         boolean temBase = simulada ? wallet.getCapitalSimulado().signum() > 0 : wallet.getTotalInvestido().signum() > 0;
         int sinal = rentabilidade.signum();

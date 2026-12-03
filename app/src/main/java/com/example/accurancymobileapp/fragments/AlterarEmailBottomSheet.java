@@ -15,10 +15,6 @@ import com.example.accurancymobileapp.utils.PerfilCallback;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Change the e-mail in three steps, as the API requires:
- * 1) new address, 2) code sent to the CURRENT e-mail (authorizes the change), 3) code sent to the NEW e-mail.
- */
 public class AlterarEmailBottomSheet extends PerfilSheetBase {
 
     public static final String TAG_FRAGMENT = "AlterarEmailBottomSheet";

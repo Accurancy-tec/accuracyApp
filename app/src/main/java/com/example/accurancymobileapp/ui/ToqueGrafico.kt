@@ -7,13 +7,6 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/**
- * Acompanha o dedo sobre um gráfico de linha e informa o índice do ponto mais próximo.
- *
- * Arrastando na horizontal, o gráfico segura o toque para a tela não rolar junto;
- * arrastando na vertical, a rolagem da tela continua normal. Quando o dedo sai
- * da tela (ou a rolagem assume o gesto), [aoMudar] recebe null.
- */
 internal suspend fun PointerInputScope.acompanharToque(
     view: View,
     quantidadePontos: Int,

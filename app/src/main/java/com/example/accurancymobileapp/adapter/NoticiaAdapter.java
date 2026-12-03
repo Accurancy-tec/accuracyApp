@@ -18,7 +18,6 @@ import com.example.accurancymobileapp.utils.TempoRelativo;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Cartões de notícia do Início, em lista horizontal. */
 public class NoticiaAdapter extends RecyclerView.Adapter<NoticiaAdapter.Cartao> {
 
     public interface AoAbrir {
@@ -63,7 +62,7 @@ public class NoticiaAdapter extends RecyclerView.Adapter<NoticiaAdapter.Cartao> 
                     .centerCrop()
                     .into(cartao.imagem);
         } else {
-            // Sem foto (notícias da equipe): o espaço vai para o resumo.
+
             Glide.with(cartao.imagem).clear(cartao.imagem);
             cartao.imagem.setVisibility(View.GONE);
             cartao.resumo.setText(noticia.getResumo());

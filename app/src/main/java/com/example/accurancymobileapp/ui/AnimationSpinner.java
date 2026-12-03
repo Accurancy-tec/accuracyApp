@@ -14,7 +14,6 @@ import androidx.annotation.NonNull;
 import com.example.accurancymobileapp.R;
 public class AnimationSpinner {
         private AnimationSpinner() {
-            // Classe utilitária: não precisa ser instanciada.
         }
 
         public interface AoSelecionar {
@@ -91,7 +90,6 @@ public class AnimationSpinner {
                             .getDisplayMetrics().density)
             );
 
-            // Ignora a seleção inicial automática do Android.
             spinner.setOnTouchListener((view, event) -> {
                 if (event.getAction() == android.view.MotionEvent.ACTION_UP) {
                     view.setTag(R.id.tag_spinner_animado, true);

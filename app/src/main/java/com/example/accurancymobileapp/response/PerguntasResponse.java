@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Resposta de /auth/perguntaListar. */
 public class PerguntasResponse extends RespostaSimples {
 
     @SerializedName("perguntas")

@@ -14,10 +14,6 @@ import androidx.annotation.Nullable;
 
 import com.example.accurancymobileapp.R;
 
-/**
- * Cartão pequeno que mostra um dado da conta (nome, e-mail ou telefone) ao tocar na linha do perfil.
- * O botão de ação não edita nada aqui: ele avisa o perfil, que abre o cartão de edição certo.
- */
 public class InfoPerfilBottomSheet extends CartaoDeslizante {
 
     public static final String TAG_FRAGMENT = "info_perfil";
@@ -30,10 +26,6 @@ public class InfoPerfilBottomSheet extends CartaoDeslizante {
     private static final String ARG_BOTAO = "botao";
     private static final String ARG_ACAO = "acao";
 
-    /**
-     * @param selo  linha curta em verde abaixo do valor (ex.: "Conta Google vinculada"); null para esconder
-     * @param acao  uma das PerfilSheetBase.ACAO_* devolvida ao perfil quando o botão é tocado
-     */
     public static InfoPerfilBottomSheet nova(@DrawableRes int icone, String rotulo, String valor,
                                              @Nullable String selo, String detalhe,
                                              String textoBotao, String acao) {

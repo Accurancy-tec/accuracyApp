@@ -42,10 +42,8 @@ public class TituloRendaFixa implements Serializable {
     @SerializedName("descricao")
     private String descricao;
 
-    /** Category under which a title is stored in the favorites. */
     public static final String CATEGORIA_FAVORITO = "Renda Fixa";
 
-    /** Favorite key of this title: the same RF-<id> symbol the contributions use. */
     public String getSimboloFavorito() {
         return "RF-" + idTitulo;
     }
@@ -94,13 +92,11 @@ public class TituloRendaFixa implements Serializable {
         return descricao;
     }
 
-    /** Fixed income titles from LCI/LCA are exempt from income tax for individuals. */
     public boolean isIsentoIR() {
         String tipo = tipoTitulo == null ? "" : tipoTitulo.trim().toUpperCase(Locale.ROOT);
         return tipo.startsWith("LCI") || tipo.startsWith("LCA");
     }
 
-    /** Example: "105% CDI", "12,8% PRE" or "6,1% + IPCA". */
     public String getRentabilidadeFormatada() {
         if (rentabilidade == null) {
             return "Não informada";
@@ -113,7 +109,6 @@ public class TituloRendaFixa implements Serializable {
         return idx.isEmpty() ? valor + "%" : valor + "% " + idx;
     }
 
-    /** Converts the ISO maturity date (yyyy-MM-dd) to dd/MM/yyyy; returns the raw text if it is not ISO. */
     public String getVencimentoFormatado() {
         if (vencimento == null || vencimento.trim().isEmpty()) {
             return "Não informado";

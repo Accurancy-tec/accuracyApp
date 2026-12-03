@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Resposta de /notificacoes/listar, /contador e /marcar-lidas. */
 public class NotificacoesResponse extends RespostaSimples {
 
     @SerializedName("nao_lidas")

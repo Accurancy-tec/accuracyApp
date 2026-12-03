@@ -29,11 +29,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.accurancymobileapp.R;
 
-/**
- * Full-screen dimmed layer for the first-use tour: one rounded "hole" over the element being
- * explained (pulsing blue ring around it) and a card with title, text, progress dots and buttons.
- * It only draws and reports button taps; {@code TutorialTour} decides what each step shows.
- */
 public class TutorialOverlay extends FrameLayout {
 
     public interface Acoes {
@@ -98,13 +93,11 @@ public class TutorialOverlay extends FrameLayout {
         this.acoes = acoes;
     }
 
-    /** Fades the layer in. Call once after adding it to the window. */
     public void aparecer() {
         setAlpha(0f);
         animate().alpha(1f).setDuration(250).start();
     }
 
-    /** Fades out and removes itself from its parent. */
     public void fechar(@Nullable Runnable aoTerminar) {
         if (fechando) return;
         fechando = true;
@@ -119,18 +112,12 @@ public class TutorialOverlay extends FrameLayout {
         }).start();
     }
 
-    /** Offset of this layer inside the window, to convert window coordinates of a target. */
     public int[] posicaoNaJanela() {
         int[] p = new int[2];
         getLocationInWindow(p);
         return p;
     }
 
-    /**
-     * Shows one step.
-     *
-     * @param alvo hole position in this layer's coordinates, or null for a centered card.
-     */
     public void mostrarPasso(int indice, int total, String titulo, String texto,
                              @Nullable RectF alvo, boolean primeiro, boolean ultimo) {
         tvContador.setText(indice + 1 + " de " + total);
@@ -144,7 +131,6 @@ public class TutorialOverlay extends FrameLayout {
         posicionarCard(alvo, true);
     }
 
-    /** The target moved (layout finished, data arrived): follow it without changing the text. */
     public void atualizarAlvo(@Nullable RectF alvo) {
         spot.irPara(alvo);
         posicionarCard(alvo, false);
@@ -172,7 +158,7 @@ public class TutorialOverlay extends FrameLayout {
         final int largura = getWidth();
         final int altura = getHeight();
         if (largura == 0 || altura == 0) {
-            // Not laid out yet: try again as soon as it is.
+
             post(() -> posicionarCard(alvo, animar));
             return;
         }
@@ -203,7 +189,6 @@ public class TutorialOverlay extends FrameLayout {
             } else if (acima >= topoSeguro) {
                 y = acima;
             } else {
-                // Neither side has room (very tall target): park the card at the bottom.
                 y = baseSegura - alturaCard;
             }
         }
@@ -224,11 +209,9 @@ public class TutorialOverlay extends FrameLayout {
 
     @Override
     public boolean onTouchEvent(MotionEvent evento) {
-        // Everything behind the tour is off limits until it ends.
         return true;
     }
 
-    /** Draws the dim layer with the hole and the pulsing ring. */
     private final class Spot extends View {
         private final Paint pincelFundo = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint pincelFuro = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -236,8 +219,8 @@ public class TutorialOverlay extends FrameLayout {
         private final RectF atual = new RectF();
         private RectF destino;
         private boolean temAlvo;
-        private float intensidadeAlvo;   // 0 = no hole, 1 = hole fully shown
-        private float pulso;             // 0..1 loop of the ring
+        private float intensidadeAlvo;
+        private float pulso;
         private ValueAnimator animTransicao;
         private final ValueAnimator animPulso;
 
@@ -327,7 +310,6 @@ public class TutorialOverlay extends FrameLayout {
             pincelAnel.setAlpha((int) (255 * intensidadeAlvo));
             canvas.drawRoundRect(r, raio, raio, pincelAnel);
 
-            // Expanding halo that fades out: draws the eye to the hole.
             float expansao = pulso * 10 * dp;
             RectF halo = new RectF(r.left - expansao, r.top - expansao, r.right + expansao, r.bottom + expansao);
             pincelAnel.setAlpha((int) (140 * (1f - pulso) * intensidadeAlvo));

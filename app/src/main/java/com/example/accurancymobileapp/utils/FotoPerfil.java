@@ -23,10 +23,8 @@ import java.net.URL;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Profile photo helpers: shrink a picked image under the API limit, and load/cache the avatar. */
 public final class FotoPerfil {
 
-    /** The API accepts up to 2 MB; stay clearly below. */
     private static final int LIMITE_BYTES = 1_500_000;
     private static final int LADO_MAXIMO_ENVIO = 1024;
     private static final int LADO_MAXIMO_EXIBICAO = 512;
@@ -50,9 +48,6 @@ public final class FotoPerfil {
         void aoFalhar(String mensagem);
     }
 
-    // ---------------------------------------------------------------- sending
-
-    /** Reads the picked image, fixes its rotation, shrinks it and returns a JPEG under the limit. */
     public static void prepararJpeg(@NonNull Context contexto, @NonNull Uri uri,
                                     @NonNull Resultado<byte[]> resultado) {
         final ContentResolver resolver = contexto.getApplicationContext().getContentResolver();
@@ -93,7 +88,6 @@ public final class FotoPerfil {
                         .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
             }
         } catch (Exception ignorada) {
-            // No EXIF data: keep the image as it is.
         }
 
         Matrix matriz = new Matrix();
@@ -110,7 +104,6 @@ public final class FotoPerfil {
         if (escala < 1f) matriz.postScale(escala, escala);
 
         Bitmap ajustada = Bitmap.createBitmap(original, 0, 0, original.getWidth(), original.getHeight(), matriz, true);
-        // JPEG has no transparency: paint on white so a transparent PNG does not turn black.
         Bitmap fundoBranco = Bitmap.createBitmap(ajustada.getWidth(), ajustada.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas tela = new Canvas(fundoBranco);
         tela.drawColor(Color.WHITE);
@@ -127,9 +120,6 @@ public final class FotoPerfil {
         return dados;
     }
 
-    // ---------------------------------------------------------------- showing
-
-    /** Decodes JPEG bytes into a small bitmap for the avatar. */
     @Nullable
     public static Bitmap decodificar(byte[] dados) {
         return amostrar(dados, LADO_MAXIMO_EXIBICAO);
@@ -143,7 +133,6 @@ public final class FotoPerfil {
         CACHE.evictAll();
     }
 
-    /** Loads the avatar (memory cache first). The listener always runs on the main thread. */
     public static void carregar(@NonNull String url, @NonNull Resultado<Bitmap> resultado) {
         Bitmap emCache = CACHE.get(url);
         if (emCache != null) {

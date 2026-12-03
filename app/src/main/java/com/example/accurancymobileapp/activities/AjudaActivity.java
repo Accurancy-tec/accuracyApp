@@ -37,13 +37,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Perguntas frequentes e o "Fale com a equipe": quem não encontra a resposta manda a dúvida
- * pelo mesmo canal do site e acompanha aqui a resposta da equipe.
- */
 public class AjudaActivity extends AppCompatActivity {
 
-    /** Extra booleano: abre a tela já rolada até o formulário de contato. */
     public static final String EXTRA_ABRIR_CONTATO = "abrir_contato";
 
     private ApiService api;
@@ -109,8 +104,6 @@ public class AjudaActivity extends AppCompatActivity {
         }
     }
 
-    // ------------------------------------------------------- perguntas frequentes
-
     private void montarPerguntasFrequentes(LinearLayout destino) {
         LayoutInflater inflater = LayoutInflater.from(this);
         for (ConteudoAjuda.Secao secao : ConteudoAjuda.secoes()) {
@@ -148,8 +141,6 @@ public class AjudaActivity extends AppCompatActivity {
                     + (abrir ? ". Toque para esconder a resposta." : ". Toque para ver a resposta."));
         });
     }
-
-    // -------------------------------------------------------------- contato
 
     private void enviarPergunta() {
         if (enviando) return;
@@ -210,8 +201,6 @@ public class AjudaActivity extends AppCompatActivity {
         View foco = getCurrentFocus();
         if (teclado != null && foco != null) teclado.hideSoftInputFromWindow(foco.getWindowToken(), 0);
     }
-
-    // ------------------------------------------------------- minhas perguntas
 
     private void carregarMinhasPerguntas() {
         api.listarPerguntas().enqueue(new CallbackDaTela<PerguntasResponse>(this) {

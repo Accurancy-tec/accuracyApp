@@ -16,7 +16,6 @@ import com.example.accurancymobileapp.utils.PerfilCallback;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Edit the name and the phone. Only what changed is sent. */
 public class EditarPerfilBottomSheet extends PerfilSheetBase {
 
     public static final String TAG_FRAGMENT = "EditarPerfilBottomSheet";
@@ -111,7 +110,7 @@ public class EditarPerfilBottomSheet extends PerfilSheetBase {
         });
     }
 
-    /** Formats up to 11 digits as (11) 91234-5678 or (11) 1234-5678; drops a leading country code 55. */
+
     static String formatarTelefone(@NonNull String bruto) {
         String d = bruto.replaceAll("\\D", "");
         if (bruto.trim().startsWith("+55") && d.length() > 11) d = d.substring(2);

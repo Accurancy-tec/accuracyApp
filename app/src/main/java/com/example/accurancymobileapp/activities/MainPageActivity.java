@@ -33,10 +33,6 @@ import com.example.accurancymobileapp.utils.TutorialTour;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
 
-/**
- * Main screen: a floating bar with four fixed tabs (home, wallets, Aportes, history) and a round
- * "+" button whose menu opens the profile, the video courses and the account report.
- */
 public class MainPageActivity extends AppCompatActivity {
 
     private static final String STATE_SECTION = "section";
@@ -50,7 +46,6 @@ public class MainPageActivity extends AppCompatActivity {
     private boolean termsFlowReady;
     private boolean firstUseTutorialRequested;
     private boolean firstUseTutorialStarted;
-    // Android 13+ asks before an app can show notifications on the phone.
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 if (granted) {
@@ -86,7 +81,6 @@ public class MainPageActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             showSection(R.id.nav_home);
 
-            // Finish the terms flow before opening any first-use UI.
             TermsGate.check(this, this::continueAfterTerms);
         } else {
             currentSection = savedInstanceState.getInt(STATE_SECTION, R.id.nav_home);
@@ -138,7 +132,6 @@ public class MainPageActivity extends AppCompatActivity {
         outState.putInt(STATE_SECTION, currentSection);
     }
 
-    /** Opens one of the four tabs or the profile. Used by the bar, the "+" menu and the tutorial. */
     public void showSection(@IdRes int section) {
         closeMoreMenu();
         if (section == R.id.nav_profile) {
@@ -151,7 +144,6 @@ public class MainPageActivity extends AppCompatActivity {
         }
         if (currentSection == section) return;
         if (bottomNavigation.getSelectedItemId() == section) {
-            // Selecting the item the bar already marks would only count as a reselection.
             openTab(section);
         } else {
             bottomNavigation.setSelectedItemId(section);
@@ -192,7 +184,6 @@ public class MainPageActivity extends AppCompatActivity {
         return true;
     }
 
-    /** No tab is highlighted while the profile is open; the "+" button shows where the user is. */
     private void markProfileSelected() {
         setTabsCheckable(false);
         imgMore.setColorFilter(ContextCompat.getColor(this, R.color.link));
@@ -201,7 +192,7 @@ public class MainPageActivity extends AppCompatActivity {
 
     private void setTabsCheckable(boolean checkable) {
         if (checkable) return;
-        // An exclusive group always keeps one item checked: open it, uncheck all, close it again.
+
         Menu menu = bottomNavigation.getMenu();
         menu.setGroupCheckable(0, true, false);
         for (int i = 0; i < menu.size(); i++) menu.getItem(i).setChecked(false);
@@ -247,7 +238,6 @@ public class MainPageActivity extends AppCompatActivity {
         updateBackCallback();
     }
 
-    /** Back closes the "+" menu, then leaves the profile for the home tab, then exits. */
     private void setUpBack() {
         backCallback = new OnBackPressedCallback(false) {
             @Override

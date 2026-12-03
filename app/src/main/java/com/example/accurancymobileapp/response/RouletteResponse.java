@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.response;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Answers of carteiras/roleta: a spin (POST) or the totals of the user (GET). */
 public class RouletteResponse extends RespostaSimples {
 
     @SerializedName("numero")

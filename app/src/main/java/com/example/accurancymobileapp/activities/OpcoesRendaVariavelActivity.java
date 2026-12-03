@@ -11,10 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.utils.AnimacaoUtils;
 
-/**
- * "Bolsa de Valores" screen: stocks, real-estate funds and BDRs/ETFs, all as same-size rows.
- * Futures, crypto and currencies have their own cards on the Produtos tab.
- */
 public class OpcoesRendaVariavelActivity extends AppCompatActivity {
 
     ImageButton btnVoltarRendaVariavel;

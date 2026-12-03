@@ -15,7 +15,6 @@ import com.example.accurancymobileapp.utils.AppSounds;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 
-/** Perfil > Sons: turns the app sounds on or off, sets their volume and chooses what plays. */
 public class SoundSettingsActivity extends AppCompatActivity {
 
     private MaterialSwitch switchEnabled, switchRoulette, switchNotifications;

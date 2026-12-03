@@ -34,11 +34,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Screen to apply an amount in a fixed income title (CDB, LCI, LCA, Treasury...).
- * Only the title id and the amount are sent: the API reads the name, rate, maturity and
- * minimum from its own title table and enforces the balance rule.
- */
 public class AplicarRendaFixaActivity extends AppCompatActivity {
 
     public static final String EXTRA_TITULO = "titulo_renda_fixa";
@@ -284,8 +279,6 @@ public class AplicarRendaFixaActivity extends AppCompatActivity {
             }
         });
     }
-
-    /** Na simulação, confere o saldo dela antes de enviar; nas reais quem confere é o servidor. */
     private void conferirSaldoERegistrar(BigDecimal valor, Wallet carteira) {
         String falta = EscolhaCarteira.faltaSaldo(carteira, null, valor);
         if (falta != null) {

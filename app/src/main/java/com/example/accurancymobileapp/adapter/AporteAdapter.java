@@ -74,7 +74,7 @@ public class AporteAdapter extends RecyclerView.Adapter<AporteAdapter.AporteView
         holder.txtVariacaoAtivo.setTextColor(holder.itemView.getContext().getColor(cor));
 
         holder.itemView.setOnClickListener(v -> {
-            // Fixed income has no quote screen: show the contracted conditions instead.
+
             if (aporte.isRendaFixa()) {
                 AporteDetalhes.mostrarDialogo(holder.itemView.getContext(), aporte);
                 return;
@@ -91,7 +91,7 @@ public class AporteAdapter extends RecyclerView.Adapter<AporteAdapter.AporteView
     }
 
     private String montarSubtitulo(Aporte aporte) {
-        // For fixed income, quantity equals the amount applied, so show the rate and maturity instead.
+
         if (aporte.isRendaFixa()) {
             return AporteDetalhes.subtituloRendaFixa(aporte);
         }
@@ -138,7 +138,7 @@ public class AporteAdapter extends RecyclerView.Adapter<AporteAdapter.AporteView
 
         AporteViewHolder(@NonNull View itemView) {
             super(itemView);
-            // item_investiment.xml define txtIconAtivo como ImageView, não TextView.
+
             txtIconAtivo = itemView.findViewById(R.id.txtIconAtivo);
             txtNomeAtivo = itemView.findViewById(R.id.txtNomeAtivo);
             txtSubtituloAtivo = itemView.findViewById(R.id.txtSubtituloAtivo);

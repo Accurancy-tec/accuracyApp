@@ -10,15 +10,10 @@ import androidx.annotation.NonNull;
 
 import com.example.accurancymobileapp.R;
 
-/** Marks one row of a list (blue outline plus a short pulse), used when a search opens a list. */
 public final class DestaqueLinha {
 
     private DestaqueLinha() {}
 
-    /**
-     * Call from onBindViewHolder for every row: it also puts the normal background back, because
-     * rows are recycled.
-     */
     public static void aplicar(@NonNull View linha, boolean destacada, @DrawableRes int fundoNormal) {
         linha.animate().cancel();
         linha.setScaleX(1f);

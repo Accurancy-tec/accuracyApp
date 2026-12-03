@@ -47,7 +47,6 @@ import java.util.Locale;
 
 import retrofit2.Call;
 
-/** Account report: numbers of the period, notes, the assistant's analysis and a summary to share. */
 public class ReportActivity extends AppCompatActivity {
 
     private static final int[] PERIODS = {7, 30, 90, 365};
@@ -453,7 +452,6 @@ public class ReportActivity extends AppCompatActivity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    /** "2026-11-26" -> "26/11/2026". */
     private static String date(@Nullable String iso) {
         if (iso == null || !iso.matches("\\d{4}-\\d{2}-\\d{2}")) return "";
         String[] parts = iso.split("-");
@@ -467,7 +465,6 @@ public class ReportActivity extends AppCompatActivity {
         return 0;
     }
 
-    /** +3,15% / -0,12% / 0% */
     private static String percent(double value) {
         String sign = value > 0.004 ? "+" : value < -0.004 ? "-" : "";
         return sign + unsignedPercent(Math.abs(value));

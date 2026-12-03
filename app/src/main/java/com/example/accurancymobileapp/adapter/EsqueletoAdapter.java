@@ -11,10 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.accurancymobileapp.R;
 
-/**
- * Fixed number of shimmering rows shown in a RecyclerView while the real list loads.
- * Use {@link #mostrar} before the request and {@link #ocultar} when it ends (success or failure).
- */
 public class EsqueletoAdapter extends RecyclerView.Adapter<EsqueletoAdapter.Linha> {
 
     private final int layoutLinha;

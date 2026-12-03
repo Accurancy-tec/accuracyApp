@@ -16,14 +16,10 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * "Esqueci a senha", na tela de login: a API manda um código de 6 números para o e-mail e,
- * com ele, a pessoa escolhe a senha nova. Todos os aparelhos são desconectados depois.
- */
 public class ForgotPasswordBottomSheet extends PerfilSheetBase {
 
     public static final String TAG_FRAGMENT = "ForgotPasswordBottomSheet";
-    /** Fragment result com o e-mail usado, para a tela de login já preencher o campo. */
+
     public static final String RESULTADO_CHAVE = "recuperar_senha";
     public static final String RESULTADO_EMAIL = "email";
 

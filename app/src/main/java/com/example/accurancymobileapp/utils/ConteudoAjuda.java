@@ -3,10 +3,6 @@ package com.example.accurancymobileapp.utils;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Perguntas frequentes do app. O texto segue a página de ajuda do site,
- * trocando os links das páginas pelas abas do aplicativo.
- */
 public final class ConteudoAjuda {
 
     public static final class Pergunta {

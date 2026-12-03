@@ -24,11 +24,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.accurancymobileapp.R;
 
-/**
- * Aviso curto do app, no lugar do Toast: entra deslizando de baixo, some sozinho e pode ser
- * fechado com um toque. Usa a mesma assinatura do Toast ({@code makeText(...).show()}).
- * Fora de uma Activity visível (ex.: contexto da aplicação) cai no Toast do sistema.
- */
 public final class Aviso {
 
     private static final Object MARCA = new Object();
@@ -37,7 +32,6 @@ public final class Aviso {
     private static final long ENTRADA_MS = 220L;
     private static final long SAIDA_MS = 180L;
 
-    /** Até quando (uptime) só a tela liberada pode mostrar avisos; ver {@link #silenciarExceto}. */
     private static volatile long silencioAte = 0L;
     private static volatile Class<?> telaLiberada = null;
 
@@ -51,24 +45,14 @@ public final class Aviso {
         this.duracao = duracao;
     }
 
-    /** Mesmo uso do {@link Toast#makeText}: {@code Aviso.makeText(this, "Salvo.", Toast.LENGTH_SHORT).show()}. */
     public static Aviso makeText(@NonNull Context contexto, @Nullable CharSequence texto, int duracao) {
         return new Aviso(contexto, texto, duracao);
     }
 
-    /**
-     * Mostra no próximo ciclo da tela: se a Activity foi fechada logo depois da chamada
-     * (ex.: "Carteira criada." seguido de finish()), o aviso vira um Toast e não se perde.
-     */
     public void show() {
         new Handler(Looper.getMainLooper()).post(this::exibir);
     }
 
-    /**
-     * Quando a API encerra a sessão deste aparelho, os pedidos que estavam em andamento voltam
-     * com erro em telas que já estão fechando. Por alguns segundos, só {@code tela} (o login,
-     * que explica o que aconteceu) mostra avisos.
-     */
     public static void silenciarExceto(@NonNull Class<? extends Activity> tela, long duracaoMs) {
         telaLiberada = tela;
         silencioAte = SystemClock.uptimeMillis() + duracaoMs;
@@ -122,7 +106,6 @@ public final class Aviso {
                 .start();
     }
 
-    /** Fica acima da barra de navegação do sistema e da barra de abas do app, quando houver. */
     private static int distanciaDoFundo(Activity atividade, View raiz) {
         int distancia = 0;
         WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(raiz);

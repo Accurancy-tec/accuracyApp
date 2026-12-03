@@ -11,7 +11,6 @@ import android.os.Looper;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -56,11 +55,6 @@ import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import retrofit2.Call;
 
-/**
- * Profile tab: shows the account data from the API (each line opens a small card with the
- * information), lets the person change the name, phone, photo, e-mail, password and the app
- * theme, opens help and notifications, and signs out.
- */
 public class ProfileFragment extends Fragment {
 
     private ApiService api;
@@ -129,8 +123,6 @@ public class ProfileFragment extends Fragment {
         btnAlterarFoto.setOnClickListener(v -> seletorFoto.launch("image/*"));
         imgFoto.setOnClickListener(v -> seletorFoto.launch("image/*"));
 
-        // Something changed in one of the cards (data saved, e-mail changed, password changed),
-        // or the info card asked for one of the edit cards.
         getParentFragmentManager().setFragmentResultListener(PerfilSheetBase.RESULTADO_CHAVE,
                 getViewLifecycleOwner(), (chave, resultado) -> {
                     String acao = resultado.getString(PerfilSheetBase.RESULTADO_ACAO, "");
@@ -161,8 +153,6 @@ public class ProfileFragment extends Fragment {
         ContadorNotificacoes.atualizar(this, sino, badgeNotificacoes);
     }
 
-    // ---------------------------------------------------------------- theme
-
     private void mostrarTema() {
         boolean escuro = !TemaApp.claroAtivo(requireContext());
         txtTemaAtual.setText(TemaApp.nomeAtual(requireContext()));
@@ -170,7 +160,6 @@ public class ProfileFragment extends Fragment {
         switchTemaEscuro.setContentDescription("Tema escuro");
     }
 
-    /** Liga ou desliga o tema escuro. O switch anima antes de as telas serem recriadas com a nova paleta. */
     private void trocarTema() {
         if (trocandoTema) return;
         trocandoTema = true;
@@ -179,7 +168,6 @@ public class ProfileFragment extends Fragment {
         new Handler(Looper.getMainLooper()).postDelayed(() -> TemaApp.alternar(contexto), 220L);
     }
 
-    // ------------------------------------------------------------------ data
 
     private void carregarPerfil() {
         if (chamadaPerfil != null) chamadaPerfil.cancel();
@@ -213,7 +201,7 @@ public class ProfileFragment extends Fragment {
 
     private void mostrarUsuario() {
         if (usuario == null) {
-            // Nothing known yet: shimmering bars (the texts only give them a width).
+
             txtNomePerfil.setText("Carregando nome");
             txtEmailPerfil.setText("carregando@email.com");
             txtNomeConta.setText("Carregando nome");
@@ -224,7 +212,7 @@ public class ProfileFragment extends Fragment {
             mostrarFoto(null, null);
             return;
         }
-        // Real data: give the views their normal look back before setting texts and colors.
+
         Esqueleto.parar(txtNomePerfil, txtEmailPerfil, txtNomeConta, txtEmailConta, txtTelefoneConta);
         String nome = valor(usuario.getNome_usuario());
         String email = valor(usuario.getEmail_usuario());
@@ -254,9 +242,6 @@ public class ProfileFragment extends Fragment {
         return texto == null ? "" : texto.trim();
     }
 
-    // ----------------------------------------------------------------- photo
-
-    /** Shows the photo when there is one, otherwise the initials (or the generic icon without a name). */
     private void mostrarFoto(@Nullable String url, @Nullable String nome) {
         if (url != null && !url.isEmpty()) {
             if (url.equals(urlFotoMostrada)) return;
@@ -319,7 +304,7 @@ public class ProfileFragment extends Fragment {
     }
 
     private void enviarFoto(Uri uri) {
-        if (enviandoFoto) return; // one upload at a time
+        if (enviandoFoto) return;
         definirEnviandoFoto(true);
         FotoPerfil.prepararJpeg(requireContext(), uri, new FotoPerfil.Resultado<byte[]>() {
             @Override
@@ -337,7 +322,7 @@ public class ProfileFragment extends Fragment {
                         String novaUrl = resposta.getFotoUsuario();
                         Bitmap local = FotoPerfil.decodificar(jpeg);
                         if (novaUrl != null && !novaUrl.isEmpty() && local != null) {
-                            // Show the picked image now and keep it as the cached copy of the new address.
+
                             FotoPerfil.guardarNoCache(novaUrl, local);
                             urlFotoMostrada = novaUrl;
                             colocarBitmap(local);
@@ -372,7 +357,6 @@ public class ProfileFragment extends Fragment {
         imgFoto.setAlpha(enviando ? 0.5f : 1f);
     }
 
-    // ----------------------------------------------------------------- cards
 
     private boolean perfilPronto() {
         if (usuario == null) {
@@ -400,7 +384,6 @@ public class ProfileFragment extends Fragment {
                 .show(getParentFragmentManager(), AlterarSenhaBottomSheet.TAG_FRAGMENT);
     }
 
-    // ----------------------------------------------------- info cards (mini janela)
 
     private void mostrarInfo(InfoPerfilBottomSheet cartao) {
         if (getParentFragmentManager().findFragmentByTag(InfoPerfilBottomSheet.TAG_FRAGMENT) != null) return;
@@ -438,7 +421,6 @@ public class ProfileFragment extends Fragment {
                 PerfilSheetBase.ACAO_EDITAR_DADOS));
     }
 
-    // ---------------------------------------------------------------- logout
 
     @Override
     public void onDestroyView() {
@@ -458,10 +440,7 @@ public class ProfileFragment extends Fragment {
         startActivity(it);
     }
 
-    /**
-     * Closes this device's session on the API too, so it leaves the connected devices list.
-     * If the request fails the phone is signed out anyway (the session expires on its own).
-     */
+
     private void encerrarSessaoNoServidor(@Nullable String refreshToken) {
         if (refreshToken == null || refreshToken.isEmpty()) return;
         Map<String, String> corpo = new HashMap<>();

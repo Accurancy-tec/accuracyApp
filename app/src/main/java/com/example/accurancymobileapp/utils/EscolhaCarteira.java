@@ -13,10 +13,6 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Escolha da carteira de destino de uma operação. Mostra quanto cada carteira tem para investir
- * (saldo geral nas reais, saldo da simulação nas simuladas) e deixa marcada a carteira em foco.
- */
 public final class EscolhaCarteira {
 
     public interface AoEscolher {
@@ -27,7 +23,6 @@ public final class EscolhaCarteira {
 
     private EscolhaCarteira() {}
 
-    /** Dinheiro disponível para compras nessa carteira; null quando não se sabe (o servidor confere). */
     @Nullable
     public static BigDecimal disponivel(@NonNull Wallet carteira, @Nullable BigDecimal saldoGeral) {
         return carteira.isSimulada() ? carteira.getSaldoLivre() : saldoGeral;
@@ -42,7 +37,6 @@ public final class EscolhaCarteira {
                 : carteira.getNome_carteira() + " · real";
     }
 
-    /** Mensagem de saldo insuficiente para o valor, ou null quando o dinheiro da carteira basta. */
     @Nullable
     public static String faltaSaldo(@NonNull Wallet carteira, @Nullable BigDecimal saldoGeral, @NonNull BigDecimal valor) {
         BigDecimal disponivel = disponivel(carteira, saldoGeral);

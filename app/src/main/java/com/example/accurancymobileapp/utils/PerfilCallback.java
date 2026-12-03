@@ -10,10 +10,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Callback for the profile routes: turns every outcome into either aoSucesso or aoErro(message).
- * Nothing is delivered after the owner (fragment or activity) is gone.
- */
 public abstract class PerfilCallback implements Callback<PerfilResponse> {
 
     private final Object dono;

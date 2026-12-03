@@ -24,7 +24,6 @@ public class LoginResponse {
     }
     public String getRefreshToken(){return refreshToken;}
 
-    /** True when the credentials are right but the e-mail still has to be confirmed with the code. */
     public boolean isEmailNaoVerificado() {
         return email_nao_verificado;
     }

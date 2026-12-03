@@ -55,7 +55,6 @@ import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
-    /** Message shown when the screen opens (session ended on this device, signed out everywhere...). */
     public static final String EXTRA_AVISO = "aviso";
 
     EditText editEmail;
@@ -81,14 +80,13 @@ public class LoginActivity extends AppCompatActivity {
     private boolean googleEmAndamento = false;
     private SessionManager sessionManager;
 
-    /** The verification screen answers with the confirmed e-mail so the login field is already filled. */
     private final ActivityResultLauncher<Intent> verificacaoLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             resultado -> {
                 if (resultado.getResultCode() == RESULT_OK && resultado.getData() != null) {
                     String confirmado = resultado.getData()
                             .getStringExtra(VerificarEmailActivity.EXTRA_EMAIL);
-                    // New account just confirmed: the tour opens on the first entry.
+
                     TutorialPrefs.marcarPendente(this, confirmado);
                     mostrarAbaEntrar();
                     if (confirmado != null) editEmail.setText(confirmado);
@@ -130,7 +128,6 @@ public class LoginActivity extends AppCompatActivity {
 
         configurarListeners();
 
-        // "Esqueci a senha" answers with the e-mail used, so the user only types the new password.
         getSupportFragmentManager().setFragmentResultListener(ForgotPasswordBottomSheet.RESULTADO_CHAVE, this,
                 (chave, resultado) -> {
                     mostrarAbaEntrar();
@@ -164,7 +161,6 @@ public class LoginActivity extends AppCompatActivity {
                     return;
                 }
 
-                // chamar API aqui via Retrofit
                 fazerLogin(email, senha);
             }
         });
@@ -183,7 +179,7 @@ public class LoginActivity extends AppCompatActivity {
                     txtNome.setError("Informe o nome");
                     return;
                 }
-                // Celular é opcional; se preenchido, precisa ter DDD + número.
+
                 String digitosCelular = celular.replaceAll("\\D", "");
                 if(!celular.isEmpty() && (digitosCelular.length() < 10 || digitosCelular.length() > 11)){
                     txtCelular.setError("Use DDD + número (10 ou 11 dígitos) ou deixe em branco.");
@@ -220,8 +216,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-
-        // Mostrar / ocultar senha
         btnToggleSenha.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -232,13 +226,13 @@ public class LoginActivity extends AppCompatActivity {
                     );
                     senhaVisivel = false;
                 } else {
-                    // Mostra a senha
+
                     editSenha.setTransformationMethod(
                             HideReturnsTransformationMethod.getInstance()
                     );
                     senhaVisivel = true;
                 }
-                // Mantém o cursor no final do texto após trocar o modo
+
                 editSenha.setSelection(editSenha.getText().length());
             }
         });
@@ -250,7 +244,6 @@ public class LoginActivity extends AppCompatActivity {
                     .show(getSupportFragmentManager(), ForgotPasswordBottomSheet.TAG_FRAGMENT);
         });
 
-
         tabCadastrar.setOnClickListener(v -> mostrarAbaCadastrar());
 
         tabEntrar.setOnClickListener(new View.OnClickListener() {
@@ -260,7 +253,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-
         btnGoogle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -268,8 +260,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-
-        // "Não tem conta? Cadastre-se" e "Já tem conta? Entrar" trocam de aba nesta mesma tela.
         btnIrCadastro.setOnClickListener(v -> {
             mostrarAbaCadastrar();
             txtNome.requestFocus();
@@ -324,7 +314,7 @@ public class LoginActivity extends AppCompatActivity {
                 LoginResponse login = response.body();
 
                 if (login.isEmailNaoVerificado()) {
-                    // Right password, but the e-mail was never confirmed: ask for the code (a new one is sent).
+
                     Aviso.makeText(LoginActivity.this,
                             login.getMessage() != null ? login.getMessage() : "Confirme seu e-mail para entrar.",
                             Toast.LENGTH_LONG).show();
@@ -371,7 +361,6 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    /** "Termos de Uso" and "Política de Privacidade" open the documents; the rest of the text toggles the checkbox. */
     private void setUpTermsText(TextView text) {
         String full = text.getText().toString();
         SpannableString spannable = new SpannableString(full);
@@ -432,7 +421,6 @@ public class LoginActivity extends AppCompatActivity {
 
                     mostrarAbaEntrar();
 
-                    // The API already e-mailed the code: ask for it now.
                     abrirVerificacao(emailCadastrado, false);
                 }
                 else{
@@ -440,7 +428,6 @@ public class LoginActivity extends AppCompatActivity {
                     try {
                         corpo = lerCorpo(response.errorBody());
                     } catch (Exception ignored) {
-                        // Falls back to the generic message below.
                     }
                     Aviso.makeText(LoginActivity.this,
                             mensagemDoCorpo(corpo, "Não foi possível cadastrar agora (erro " + response.code() + ")."),
@@ -455,7 +442,6 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    /** Reads a JSON object from a response body; null when it is empty or not a JSON object. */
     private static JsonObject lerCorpo(ResponseBody corpo) {
         if (corpo == null) return null;
         try {
@@ -507,7 +493,6 @@ public class LoginActivity extends AppCompatActivity {
         verificacaoLauncher.launch(it);
     }
 
-    /** Google flow: client id from the API, Google account card, id_token to the API, session. */
     private void entrarComGoogle() {
         if (googleEmAndamento) return;
         googleEmAndamento = true;
@@ -561,8 +546,7 @@ public class LoginActivity extends AppCompatActivity {
                         && login.getToken() != null && login.getRefreshToken() != null) {
                     sessionManager.saveTokens(login.getToken(), login.getRefreshToken());
                     String nome = login.getUser() != null ? login.getUser().getNome_usuario() : null;
-                    // The API does not say whether the Google account is new, so the tour is offered
-                    // once per account on this device.
+
                     String emailGoogle = login.getUser() != null ? login.getUser().getEmail_usuario() : null;
                     String tutorialIdentity = emailGoogle;
                     if ((tutorialIdentity == null || tutorialIdentity.trim().isEmpty())

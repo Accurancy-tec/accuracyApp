@@ -6,7 +6,6 @@ import com.google.gson.JsonParser;
 
 import okhttp3.ResponseBody;
 
-/** Reads the message the API puts in an error body ({message} or {mensagem}). */
 public final class ApiErros {
 
     private ApiErros() {}
@@ -24,7 +23,6 @@ public final class ApiErros {
                 }
             }
         } catch (Exception ignorada) {
-            // Falls back to the default text below.
         }
         return padrao;
     }

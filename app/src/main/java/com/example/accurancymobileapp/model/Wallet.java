@@ -6,10 +6,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Carteira como a API devolve em /carteiras/buscar-carteiras e /carteiras/resumo,
- * já com patrimônio e rentabilidade calculados no servidor.
- */
 public class Wallet {
 
     @SerializedName("id_carteira")
@@ -18,18 +14,15 @@ public class Wallet {
     @SerializedName("nome_carteira")
     private String nome_carteira;
 
-    /** Real ou Simulada. */
     @SerializedName("tipo_carteira")
     private String tipo_carteira;
 
-    /** Renda Fixa, Renda Variavel, Cripto, Internacional ou Mista. */
     @SerializedName("estilo_carteira")
     private String estilo_carteira;
 
     @SerializedName("meta_carteira")
     private BigDecimal meta_carteira;
 
-    /** Custo dos ativos que ainda estão na carteira (quantidade × preço médio). */
     @SerializedName("total_investido")
     private BigDecimal totalInvestido;
 
@@ -45,11 +38,9 @@ public class Wallet {
     @SerializedName("rentabilidade_percentual")
     private BigDecimal rentabilidadePercentual;
 
-    /** Dinheiro ainda não investido da simulação (sempre 0 nas carteiras reais). */
     @SerializedName("saldo_livre_carteira")
     private BigDecimal saldoLivre;
 
-    /** Total depositado na simulação (saldo inicial + depósitos). */
     @SerializedName("capital_simulado")
     private BigDecimal capitalSimulado;
 

@@ -181,7 +181,6 @@ fun StockPriceChart(
                         )
                     }
 
-                    // Grade discreta para leitura do valor sem poluir o visual.
                     for (i in 0..3) {
                         val y = margemTopo + alturaUtil * i / 3f
                         drawLine(
@@ -301,7 +300,6 @@ private fun formatarDataCurta(data: String): String {
     }.getOrDefault(data)
 }
 
-/** Datas completas viram dd/MM/aaaa; rótulos intradiários (HH:mm) e dd/MM ficam como vieram. */
 private fun formatarDataCompleta(data: String): String {
     return runCatching {
         LocalDate.parse(data).format(DateTimeFormatter.ofPattern("dd/MM/yyyy", LocalBRAtivo))

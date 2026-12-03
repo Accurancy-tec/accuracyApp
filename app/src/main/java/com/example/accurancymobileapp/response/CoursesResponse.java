@@ -4,7 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/** Answers of the cursos/* routes: trails, their lessons, the user's progress and the quiz. */
 public class CoursesResponse extends RespostaSimples {
 
     @SerializedName("trilhas")
@@ -52,7 +51,6 @@ public class CoursesResponse extends RespostaSimples {
         @SerializedName("explanation") public String explanation;
     }
 
-    /** Answer of POST cursos/responder-quiz. */
     public static class QuizAnswer extends RespostaSimples {
         @SerializedName("is_correct") public boolean correct;
         @SerializedName("correct_option") public int correctOption;

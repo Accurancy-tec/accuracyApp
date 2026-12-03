@@ -19,7 +19,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Registers the FCM token against the current authenticated API session. */
 public final class FcmTokenManager {
     private static final String TAG = "ACCURANCY_FCM";
     private FcmTokenManager() { }
@@ -32,7 +31,6 @@ public final class FcmTokenManager {
         }
         if (!PhoneNotifications.canPost(app)) return;
 
-        // The Google Services plugin creates the default FirebaseApp from app/google-services.json.
         if (FirebaseApp.getApps(app).isEmpty()) {
             Log.w(TAG, "Firebase ainda não foi configurado. Adicione app/google-services.json.");
             return;
@@ -47,14 +45,13 @@ public final class FcmTokenManager {
         });
     }
 
-    /** Called both after login and whenever Firebase rotates the registration token. */
     public static void registerToken(@NonNull Context context, String token) {
         Context app = context.getApplicationContext();
         if (token == null || token.trim().isEmpty()) return;
 
         SessionManager session = new SessionManager(app);
         if (!session.isLoggedIn() || session.getToken() == null || session.getToken().trim().isEmpty()) {
-            // syncCurrentToken() fetches the current token again after the next successful login.
+
             return;
         }
         if (!PhoneNotifications.canPost(app)) return;

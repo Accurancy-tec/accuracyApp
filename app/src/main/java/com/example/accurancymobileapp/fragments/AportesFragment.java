@@ -1,12 +1,8 @@
 package com.example.accurancymobileapp.fragments;
 
-import static android.widget.Toast.LENGTH_LONG;
-
-import static androidx.core.content.ContextCompat.getSystemService;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.inputmethod.EditorInfo;
@@ -16,59 +12,32 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.accurancymobileapp.adapter.BuscaGeralAdapter;
 import com.example.accurancymobileapp.network.repository.BuscaGeralRepository;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.accurancymobileapp.R;
-import com.example.accurancymobileapp.activities.DashboardActivity;
 import com.example.accurancymobileapp.activities.FavoritosActivity;
 import com.example.accurancymobileapp.activities.MarketListActivity;
 import com.example.accurancymobileapp.activities.OpcoesRendaFixaActivity;
 import com.example.accurancymobileapp.activities.OpcoesRendaVariavelActivity;
 import com.example.accurancymobileapp.model.Acao;
-import com.example.accurancymobileapp.model.ActiveSpinner;
 import com.example.accurancymobileapp.model.TituloRendaFixa;
-import com.example.accurancymobileapp.model.Aporte;
-import com.example.accurancymobileapp.model.QuoteData;
-import com.example.accurancymobileapp.model.QuoteResult;
-import com.example.accurancymobileapp.model.Wallet;
-import com.example.accurancymobileapp.model.clsAportes;
-import com.example.accurancymobileapp.network.client.RetrofitClient;
-import com.example.accurancymobileapp.network.repository.WalletRepository;
-import com.example.accurancymobileapp.network.service.ApiService;
 import com.example.accurancymobileapp.utils.AnimacaoUtils;
-import com.example.accurancymobileapp.response.ApiResponse;
-import com.example.accurancymobileapp.response.QuoteResponse;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class AportesFragment extends Fragment {
 
@@ -86,7 +55,6 @@ public class AportesFragment extends Fragment {
     private BuscaGeralRepository buscaRepository;
     private BuscaGeralAdapter buscaAdapter;
     private ChipGroup grupoFiltrosBusca;
-    /** Título da seção escolhida no filtro da busca; null mostra todas. */
     private String filtroSecao;
     private List<BuscaGeralRepository.Secao> ultimasSecoes = new ArrayList<>();
     private boolean ultimaBuscaCarregando;
@@ -117,7 +85,6 @@ public class AportesFragment extends Fragment {
             startActivity(it);
         });
 
-        // These two cards existed in the layout but had no click handler.
         cardTesouroDireto = view.findViewById(R.id.cardTesouroDireto);
         cardTesouroDireto.setOnClickListener(v -> {
             Intent it = new Intent(requireContext(), OpcoesRendaFixaActivity.class);
@@ -139,7 +106,6 @@ public class AportesFragment extends Fragment {
         LinearLayout cardMoedas = view.findViewById(R.id.cardMoedasAportes);
         cardMoedas.setOnClickListener(v -> abrirMercado("MOEDAS"));
 
-        // Press feedback on every product card plus a staggered entrance when the tab opens.
         LinearLayout[] cards = {cardRendaFixa, cardTesouroDireto, cardBolsaDeValores,
                 cardCriptomoedas, cardFuturos, cardMoedas};
         for (LinearLayout card : cards) {
@@ -150,7 +116,6 @@ public class AportesFragment extends Fragment {
         configurarBuscaGeral(view);
     }
 
-    // ------------------------------------------------------------ general search
 
     private void configurarBuscaGeral(View view) {
         edtBusca = view.findViewById(R.id.edtBuscaGeral);
@@ -253,7 +218,6 @@ public class AportesFragment extends Fragment {
             return;
         }
 
-        // Placeholder rows right away; the request starts when the typing pauses.
         tvBuscaMensagem.setVisibility(View.GONE);
         buscaAdapter.atualizar(new ArrayList<>(), true);
         buscaPendente = () -> {
@@ -280,9 +244,6 @@ public class AportesFragment extends Fragment {
         });
     }
 
-    // ------------------------------------------------------------ category filter
-
-    /** Rótulo do chip e título da seção da busca geral que ele mostra (null = todas). */
     private static final String[][] FILTROS_BUSCA = {
             {"Todos", null},
             {"Renda fixa", "Renda fixa"},
@@ -315,7 +276,6 @@ public class AportesFragment extends Fragment {
         });
     }
 
-    /** Aplica o filtro de categoria aos últimos resultados e mostra a mensagem certa. */
     private void mostrarResultadosFiltrados() {
         List<BuscaGeralRepository.Secao> visiveis = new ArrayList<>();
         for (BuscaGeralRepository.Secao secao : ultimasSecoes) {
@@ -339,7 +299,6 @@ public class AportesFragment extends Fragment {
         }
     }
 
-    /** Só aparecem as categorias com resultado (e a que está marcada). */
     private void atualizarChipsDeFiltro() {
         int comResultado = 0;
         for (int i = 0; i < grupoFiltrosBusca.getChildCount(); i++) {
@@ -356,7 +315,7 @@ public class AportesFragment extends Fragment {
             if (temResultado) comResultado++;
             chip.setVisibility(temResultado || chip.isChecked() ? View.VISIBLE : View.GONE);
         }
-        // Com uma categoria só (ou nenhuma), o filtro não ajuda: a faixa some.
+
         ((View) grupoFiltrosBusca.getParent()).setVisibility(
                 comResultado > 1 || filtroSecao != null ? View.VISIBLE : View.GONE);
     }

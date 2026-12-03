@@ -12,11 +12,6 @@ import androidx.annotation.NonNull;
 import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.ui.ShimmerDrawable;
 
-/**
- * Turns existing views into loading placeholders (a shimmering bar where the text or image will be)
- * and gives them back, with a soft fade, once the data arrives. Works on any TextView, ImageView or
- * plain View without changing the layout.
- */
 public final class Esqueleto {
 
     private static final int LARGURA_MINIMA_TEXTO_DP = 72;
@@ -30,7 +25,6 @@ public final class Esqueleto {
         int alphaImagem;
     }
 
-    /** Starts the placeholder on each view (calling it twice on the same view does nothing). */
     public static void iniciar(@NonNull View... views) {
         for (View v : views) {
             if (v == null || v.getTag(R.id.tag_esqueleto) != null) continue;
@@ -55,7 +49,6 @@ public final class Esqueleto {
         }
     }
 
-    /** Gives the views their normal look back and fades them in. Safe to call when not started. */
     public static void parar(@NonNull View... views) {
         for (View v : views) {
             if (v == null) continue;
@@ -81,7 +74,6 @@ public final class Esqueleto {
         return v.getTag(R.id.tag_esqueleto) instanceof Original;
     }
 
-    /** Soft entrance for something that just finished loading. */
     public static void revelar(@NonNull View v) {
         v.animate().cancel();
         v.setAlpha(0f);

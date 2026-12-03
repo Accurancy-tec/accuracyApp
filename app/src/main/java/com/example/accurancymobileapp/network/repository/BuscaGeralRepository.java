@@ -18,11 +18,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * One search over every kind of product: fixed income and Treasury titles (filtered here, the
- * list is small and cached) plus stocks, real-estate funds, BDRs/ETFs, crypto, currencies and
- * futures (each asks the API with its own search). Results come in as each category answers.
- */
 public class BuscaGeralRepository {
 
     public static final int RESULTADOS_POR_CATEGORIA = 5;
@@ -30,13 +25,12 @@ public class BuscaGeralRepository {
     private static final long VALIDADE_MS = 3 * 60 * 1000L;
     private static final long VALIDADE_TITULOS_MS = 5 * 60 * 1000L;
 
-    /** One group of results (a category). */
     public static final class Secao {
         public final String titulo;
-        /** Null for the fixed income groups. */
+
         @Nullable
         public final MarketType mercado;
-        /** For fixed income: true = Treasury titles, false = bank titles. */
+
         public final boolean tesouro;
         public final List<Acao> acoes = new ArrayList<>();
         public final List<TituloRendaFixa> titulos = new ArrayList<>();
@@ -57,11 +51,6 @@ public class BuscaGeralRepository {
     }
 
     public interface Ouvinte {
-        /**
-         * @param secoes     the categories that have results so far, in display order
-         * @param carregando true while some category is still answering
-         * @param falhas     how many categories could not be searched
-         */
         void aoAtualizar(@NonNull List<Secao> secoes, boolean carregando, int falhas);
     }
 
@@ -74,7 +63,6 @@ public class BuscaGeralRepository {
         }
     }
 
-    // Shared by every search so repeating or refining a search does not hit the API again.
     private static final Map<String, EntradaCache> CACHE = new HashMap<>();
     private static List<TituloRendaFixa> cacheTitulos;
     private static long cacheTitulosEm;
@@ -93,7 +81,6 @@ public class BuscaGeralRepository {
         cacheTitulos = null;
     }
 
-    /** Ignores anything still on its way from an earlier search. */
     public void cancelar() {
         versao++;
     }
@@ -112,7 +99,7 @@ public class BuscaGeralRepository {
                 new Secao("Moedas estrangeiras", MarketType.MOEDAS, false),
                 new Secao("Contratos futuros", MarketType.FUTUROS, false)
         };
-        // Seven requests: fixed income (one list for both groups) + six markets.
+
         final int[] pendentes = {7};
         final int[] falhas = {0};
 
@@ -124,7 +111,6 @@ public class BuscaGeralRepository {
             ouvinte.aoAtualizar(comResultado, pendentes[0] > 0, falhas[0]);
         };
 
-        // Fixed income and Treasury.
         obterTitulos(new RendaFixaRepository.RendaFixaCallback() {
             @Override
             public void onSuccess(List<TituloRendaFixa> titulos) {
@@ -159,8 +145,7 @@ public class BuscaGeralRepository {
                 pendentes[0]--;
                 continue;
             }
-            // Um repositório por mercado: cada um cancela só a própria chamada anterior. Com um só,
-            // a consulta de um mercado cancelava a do outro e a busca nunca terminava de carregar.
+
             new MarketListRepository(contexto).listarAtivos(tipo, 1, RESULTADOS_POR_CATEGORIA, termo, null,
                     ordenacaoPadrao(tipo), tipo == MarketType.FUTUROS ? "asc" : "desc",
                     new MarketListRepository.MarketListCallback() {
@@ -181,8 +166,7 @@ public class BuscaGeralRepository {
                         @Override
                         public void onError(String mensagem) {
                             if (minhaVersao != versao) return;
-                            // A listagem de futuros não está no plano atual da brapi (HTTP 403):
-                            // isso é "sem resultados", não uma falha a avisar em toda busca.
+
                             boolean foraDoPlano = tipo == MarketType.FUTUROS
                                     && mensagem != null && mensagem.contains("403");
                             if (!foraDoPlano) falhas[0]++;
@@ -191,7 +175,7 @@ public class BuscaGeralRepository {
                         }
                     });
         }
-        // Categories answered from the cache never call back: show what is already there.
+
         if (pendentes[0] < 7) avisar.run();
     }
 
@@ -226,7 +210,6 @@ public class BuscaGeralRepository {
         return tipo != null && tipo.trim().toLowerCase(Locale.ROOT).startsWith("tesouro");
     }
 
-    /** Every word typed must show up in the name, type or indexer (accents and case ignored). */
     private static boolean combina(TituloRendaFixa titulo, String procurado) {
         if (procurado.isEmpty()) return false;
         String texto = normalizar(

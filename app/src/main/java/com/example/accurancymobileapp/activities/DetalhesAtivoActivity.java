@@ -83,7 +83,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
     private TextView tvPrecoAtualAtivo, tvVariacaoPrecoAtivo, tvUltimaAtualizacao;
     private TextView tvPrecoMedio, tvQuantidadeAtivo, tvValorPosicao;
     private TextView tvVariacaoRentabilidade, tvValorRentabilidade, tvSaldoInvestir;
-    /** Real balance read from the API (-1 until loaded); falls back to the Intent extra. */
     private double saldoAtual = -1.0;
     private TextView tvTituloEstatisticas;
     private TextView tvAberturaAtivo;
@@ -122,7 +121,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
 
     private double precoAtual = 0.0;
     private double quantidadePosicao = 0.0;
-    /** Posição em cada carteira que tem o ativo; a venda começa pela escolha da carteira. */
     private final List<AssetPositionResponse.PosicaoCarteira> posicoesPorCarteira = new ArrayList<>();
     private double precoMedio = 0.0;
     private double variacaoDiaria = Double.NaN;
@@ -181,7 +179,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
         carregarHistorico(periodoSelecionado, etiquetaPeriodo);
     }
 
-    /** Pull to refresh: quote, chart, position and balance. */
     private void atualizarTela() {
         carregarCotacao();
         carregarHistorico(periodoSelecionado, etiquetaPeriodo);
@@ -190,7 +187,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
         finalizarAtualizacaoPuxar();
     }
 
-    /** Releases the pull spinner once neither the quote nor the chart is still loading. */
     private void finalizarAtualizacaoPuxar() {
         if (puxar != null && !carregandoCotacao && !carregandoHistorico) {
             puxar.parar();
@@ -205,11 +201,10 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
         sincronizarFavorito();
     }
 
-    /** Heart in the header: favorites the asset, with the state kept on the server. */
     private void configurarFavorito() {
         btnFavoritarAtivo = findViewById(R.id.btnFavoritarAtivo);
         if (!FavoritoUi.categoriaFavoritavel(categoriaAtivo)) {
-            // Fixed income positions and other categories cannot be favorited.
+
             btnFavoritarAtivo.setVisibility(View.INVISIBLE);
             return;
         }
@@ -243,12 +238,10 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
 
             @Override
             public void onError(String mensagem) {
-                // Keep the heart already drawn from the local copy.
             }
         });
     }
 
-    /** Reads the user balance so "Saldo para investir" is real and the buy screen receives it. */
     private void carregarSaldoAtual() {
         new WalletRepository(this).buscarSaldo(new WalletRepository.WalletCallback() {
             @Override
@@ -260,13 +253,11 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
                     saldoAtual = Double.parseDouble(saldo.trim());
                     tvSaldoInvestir.setText(formatoMoeda.format(saldoAtual));
                 } catch (NumberFormatException ignored) {
-                    // Keep the previous value; the server still validates the balance.
                 }
             }
 
             @Override
             public void onError(String message) {
-                // Keep the previous value; the server still validates the balance.
             }
         });
     }
@@ -505,7 +496,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
 
         carregandoCotacao = true;
         tvStatusMercado.setText("Atualizando cotação…");
-        // First load: shimmering bars where the price and the change will appear.
         if (!(precoAtual > 0)) {
             Esqueleto.iniciar(tvPrecoAtualAtivo, tvVariacaoPrecoAtivo);
         }
@@ -517,7 +507,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
                     @Override
                     public void onSucesso(List<QuoteData> quotes) {
                         carregandoCotacao = false;
-                        // Before any text or color is set: the placeholder gives back the original look.
                         Esqueleto.parar(tvPrecoAtualAtivo, tvVariacaoPrecoAtivo);
                         finalizarAtualizacaoPuxar();
 
@@ -748,7 +737,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
         );
     }
 
-    /** Dividends only make sense for held stocks, FIIs and BDRs/ETFs (not futures, crypto or currencies). */
     private void atualizarBotaoDividendo() {
         boolean elegivel = quantidadePosicao > 0.0
                 && !ehFuturoAtivo()
@@ -980,7 +968,7 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
                                 Instant instante = Instant.ofEpochSecond(ponto.getDate());
                                 String formatoData;
                                 if ("Hoje".equalsIgnoreCase(etiqueta)) {
-                                    // Acoes usam candles intradiarios; FIIs fornecem apenas dados diarios.
+
                                     formatoData = ehHistoricoDiarioAtivo()
                                             || !pontosIntradiarios(ordenados)
                                             ? "dd/MM" : "HH:mm";
@@ -1059,10 +1047,6 @@ public class DetalhesAtivoActivity extends AppCompatActivity {
         abrirOperacao(tipo, idCarteira, quantidadePosicao, null);
     }
 
-    /**
-     * Venda: primeiro a carteira (só as que têm o ativo), depois a quantidade na tela seguinte.
-     * Aberta a partir de uma carteira, vende direto dela.
-     */
     private void escolherCarteiraParaVenda() {
         if (idCarteira > 0) {
             for (AssetPositionResponse.PosicaoCarteira posicao : posicoesPorCarteira) {

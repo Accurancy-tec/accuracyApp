@@ -85,7 +85,6 @@ private val NomesMeses = listOf(
     "Jul", "Ago", "Set", "Out", "Nov", "Dez"
 )
 
-/** Quanto tempo o valor tocado continua visível depois que o dedo sai da tela. */
 private const val TEMPO_DESTAQUE_APOS_SOLTAR_MS = 1200L
 
 private fun formatarMoeda(valor: Double, casasDecimais: Int = 2): String {
@@ -142,7 +141,7 @@ fun EvolucaoCarteiraChart(
             .padding(horizontal = 4.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
-        // Com pelo menos 2 dias o eixo é desenhado, mesmo sem nenhum valor.
+
         if (pontos.size >= 2) {
             GraficoLinha(pontos = pontos, periodo = periodo, temValor = temValor)
         }
@@ -179,7 +178,6 @@ private fun GraficoLinha(
 
     val rotulos = remember(pontos, periodo) { rotulosDoEixo(pontos, periodo) }
 
-    // A linha é "desenhada" da esquerda para a direita sempre que os dados mudam.
     val progresso = remember { Animatable(0f) }
     LaunchedEffect(pontos) {
         progresso.snapTo(0f)
@@ -225,7 +223,6 @@ private fun GraficoLinha(
         val baseY = size.height - alturaRotulos
         val alturaUtil = baseY - margemTopo
 
-        // A escala sempre começa no zero: sem valor, a linha fica embaixo.
         val maximo = pontos.maxOf { it.valor }
         val passoX = (size.width - 2 * margemX) / (pontos.size - 1)
         val xs = pontos.indices.map { margemX + it * passoX }
@@ -284,7 +281,6 @@ private fun GraficoLinha(
             drawText(textLayoutResult = medida, topLeft = Offset(x, baseY + 8.dp.toPx()))
         }
 
-        // 1M: legenda centralizada no lugar dos rótulos dos meses.
         if (periodo.equals("1M", ignoreCase = true)) {
             val legenda = textMeasurer.measure("Últimos 31 dias", estiloRotulo)
             drawText(
@@ -310,7 +306,6 @@ private fun GraficoLinha(
     }
 }
 
-/** Linha-guia, marcador e balão com a data e o valor do ponto tocado. */
 internal fun DrawScope.desenharValorTocado(
     centro: Offset,
     topoGuia: Float,

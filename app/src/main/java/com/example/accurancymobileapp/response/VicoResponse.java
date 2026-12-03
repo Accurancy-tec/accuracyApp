@@ -7,11 +7,9 @@ public class VicoResponse {
     private boolean sucesso;
     private String mensagem;
 
-    // Dashboard
     private String periodo;
     private List<Ponto> pontos;
 
-    // Wallet
     private List<Distribuicao> distribuicao;
 
     public boolean isSucesso() {

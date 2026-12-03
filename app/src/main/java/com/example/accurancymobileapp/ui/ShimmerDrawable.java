@@ -20,10 +20,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import com.example.accurancymobileapp.R;
 
-/**
- * Rounded bar with a light band sweeping across it: the "loading" placeholder.
- * Every shimmer shares the same clock, so bars side by side move together.
- */
 public class ShimmerDrawable extends Drawable implements Animatable {
 
     private static final long PERIODO_MS = 1300L;
@@ -39,7 +35,6 @@ public class ShimmerDrawable extends Drawable implements Animatable {
     @Nullable
     private ValueAnimator animador;
 
-    /** @param raioPx corner radius in pixels; a value above half the size makes a pill/circle */
     public ShimmerDrawable(Context contexto, float raioPx) {
         this.raio = raioPx;
         this.corBase = ContextCompat.getColor(contexto, R.color.esqueleto_base);
@@ -61,7 +56,7 @@ public class ShimmerDrawable extends Drawable implements Animatable {
     public void draw(@NonNull Canvas canvas) {
         if (gradiente == null || retangulo.isEmpty()) return;
         float fase = (SystemClock.uptimeMillis() % PERIODO_MS) / (float) PERIODO_MS;
-        // The band goes from fully left of the bar to fully right of it.
+
         float deslocamento = -larguraBanda + (retangulo.width() + larguraBanda) * fase + retangulo.left;
         matriz.setTranslate(deslocamento, 0);
         gradiente.setLocalMatrix(matriz);
@@ -77,7 +72,7 @@ public class ShimmerDrawable extends Drawable implements Animatable {
         animador.setRepeatCount(ValueAnimator.INFINITE);
         animador.setInterpolator(new LinearInterpolator());
         animador.addUpdateListener(a -> {
-            // A bar that lost its view must not keep a timer alive.
+
             if (getCallback() == null) {
                 stop();
                 return;

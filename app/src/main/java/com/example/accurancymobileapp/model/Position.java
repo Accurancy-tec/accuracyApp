@@ -2,7 +2,6 @@ package com.example.accurancymobileapp.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** An asset the wallet holds now, priced by the API (carteiras/resumo, field "ativos"). */
 public class Position {
 
     @SerializedName("simbolo_ativo") public String symbol;

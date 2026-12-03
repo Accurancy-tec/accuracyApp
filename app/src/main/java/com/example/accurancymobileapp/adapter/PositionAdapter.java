@@ -20,7 +20,6 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-/** Assets the wallet holds now: quantity, current value and result since the purchase. */
 public class PositionAdapter extends RecyclerView.Adapter<PositionAdapter.PositionViewHolder> {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");

@@ -36,7 +36,6 @@ import java.util.Map;
 
 import retrofit2.Call;
 
-/** Onde a conta está aberta: desconecta um aparelho, todos os outros ou todos de uma vez. */
 public class DevicesActivity extends AppCompatActivity {
 
     private ApiService api;

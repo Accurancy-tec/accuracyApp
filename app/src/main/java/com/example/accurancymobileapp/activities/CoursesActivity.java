@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** The video trails of the site (Iniciante, Renda Fixa, FIIs...), with the user's progress. */
 public class CoursesActivity extends AppCompatActivity {
 
     private ApiService api;
@@ -67,7 +66,7 @@ public class CoursesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Lessons marked inside a trail show up here when coming back.
+
         if (firstResume) {
             firstResume = false;
             return;
@@ -141,7 +140,6 @@ public class CoursesActivity extends AppCompatActivity {
 
             @Override
             public void aoErro(@NonNull String message) {
-                // The trail still opens; only the counter stays at zero.
             }
         });
     }

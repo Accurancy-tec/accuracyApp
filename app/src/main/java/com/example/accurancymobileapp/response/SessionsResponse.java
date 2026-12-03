@@ -6,13 +6,11 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Answer of auth/sessoes, auth/sessaoEncerrar and auth/sessoesEncerrar. */
 public class SessionsResponse extends RespostaSimples {
 
     @SerializedName("sessoes")
     private List<DeviceSession> sessions;
 
-    /** The session of this device was ended too: the app has to go back to the login. */
     @SerializedName("encerrou_atual")
     private boolean currentSessionEnded;
 

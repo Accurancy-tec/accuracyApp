@@ -53,7 +53,6 @@ public class HistoricFragment extends Fragment {
     private String tipoSelecionado = "Todos";
     private final Locale ptBR = Locale.forLanguageTag("pt-BR");
 
-    // The list shows one page at a time so the screen does not grow forever.
     private static final int ITENS_POR_PAGINA = 10;
     private final List<Aporte> listaFiltrada = new ArrayList<>();
     private int paginaAtual = 0;
@@ -105,7 +104,7 @@ public class HistoricFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // A purchase, sale or dividend made on another screen shows up when coming back.
+
         if (primeiraRetomada) {
             primeiraRetomada = false;
             return;
@@ -113,7 +112,6 @@ public class HistoricFragment extends Fragment {
         carregarHistorico();
     }
 
-    /** First load (or a reload with nothing on screen): placeholder rows and chart bar. */
     private void mostrarCarregando() {
         if (carregouAlgumaVez || puxar.atualizando()) return;
         EsqueletoAdapter.mostrar(recyclerHistorico, R.layout.item_esqueleto_linha, 6);
@@ -186,7 +184,6 @@ public class HistoricFragment extends Fragment {
         atualizarGrafico(doPeriodo);
     }
 
-    /** Cartões do topo: totais das operações do período escolhido (todas as carteiras). */
     private void atualizarResumo(List<Aporte> doPeriodo) {
         View raiz = getView();
         if (raiz == null) return;
@@ -253,7 +250,6 @@ public class HistoricFragment extends Fragment {
         marcar(new TextView[]{btnSemana, btnMes, btnAno}, selecionado);
     }
 
-    /** Selecionado: fundo azul e texto branco; os outros: sem fundo e texto secundário. */
     private void marcar(TextView[] filtros, TextView selecionado) {
         for (TextView filtro : filtros) {
             boolean marcado = filtro == selecionado;

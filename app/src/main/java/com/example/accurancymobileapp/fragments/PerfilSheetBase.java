@@ -17,20 +17,14 @@ import com.example.accurancymobileapp.R;
 import com.example.accurancymobileapp.network.client.RetrofitClient;
 import com.example.accurancymobileapp.network.service.ApiService;
 
-/**
- * Slide-up card with a title, up to three fields, an error line and two buttons.
- * Subclasses fill it in onPronto() and drive the steps. When something changes they tell the
- * profile screen through a fragment result (RESULTADO_CHAVE).
- */
 public abstract class PerfilSheetBase extends CartaoDeslizante {
 
-    /** Fragment result key the profile screen listens to. */
     public static final String RESULTADO_CHAVE = "perfil_resultado";
-    /** Bundle key of the result: one of the ACAO_* values. */
+
     public static final String RESULTADO_ACAO = "acao";
     public static final String ACAO_RECARREGAR = "recarregar";
     public static final String ACAO_SAIR = "sair";
-    /** Pedidos feitos pelo cartão de informação: abrir a edição de nome/telefone ou a troca de e-mail. */
+
     public static final String ACAO_EDITAR_DADOS = "editar_dados";
     public static final String ACAO_ALTERAR_EMAIL = "alterar_email";
 
@@ -72,7 +66,6 @@ public abstract class PerfilSheetBase extends CartaoDeslizante {
 
     protected abstract void onPronto(@Nullable Bundle savedInstanceState);
 
-    /** Shows field n (0..2) with a label, a hint, an input type and a maximum length. */
     protected void campo(int n, String rotulo, String dica, int inputType, int maxLen) {
         rotulos[n].setText(rotulo);
         rotulos[n].setVisibility(View.VISIBLE);
@@ -80,7 +73,6 @@ public abstract class PerfilSheetBase extends CartaoDeslizante {
         campo.setVisibility(View.VISIBLE);
         campo.setHint(dica);
         campo.setInputType(inputType);
-        // A password input type switches the field to a monospace font; keep the app font.
         campo.setTypeface(fonteDosCampos);
         campo.setFilters(new InputFilter[]{new InputFilter.LengthFilter(maxLen)});
         campo.setText("");
@@ -139,7 +131,6 @@ public abstract class PerfilSheetBase extends CartaoDeslizante {
         setCancelable(!valor);
     }
 
-    /** Tells the profile screen what to do and closes the card. */
     protected void concluir(String acao) {
         Bundle resultado = new Bundle();
         resultado.putString(RESULTADO_ACAO, acao);

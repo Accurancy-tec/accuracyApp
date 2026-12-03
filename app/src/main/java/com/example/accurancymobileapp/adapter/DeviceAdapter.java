@@ -17,7 +17,6 @@ import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Aparelhos com a conta aberta; o deste celular vem marcado e o botão dele vira "Sair". */
 public class DeviceAdapter extends RecyclerView.Adapter<DeviceAdapter.Linha> {
 
     public interface AoDesconectar {
@@ -38,7 +37,6 @@ public class DeviceAdapter extends RecyclerView.Adapter<DeviceAdapter.Linha> {
         notifyDataSetChanged();
     }
 
-    /** Trava os botões enquanto um pedido de desconexão está em andamento. */
     public void habilitar(boolean valor) {
         if (habilitado == valor) return;
         habilitado = valor;

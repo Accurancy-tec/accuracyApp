@@ -28,7 +28,6 @@ public class AcoesAdapter extends RecyclerView.Adapter<AcoesAdapter.ViewHolder> 
         void onAcaoClick(Acao acao);
     }
 
-    /** Called when the heart of a row is tapped; the host changes the favorite and the row redraws. */
     public interface OnFavoritoClickListener {
         void onFavoritoClick(Acao acao, int posicao);
     }
@@ -48,7 +47,6 @@ public class AcoesAdapter extends RecyclerView.Adapter<AcoesAdapter.ViewHolder> 
         this.listener = listener;
     }
 
-    /** Shows a heart on every row, using the given category to identify the asset. */
     public void habilitarFavoritos(String categoria, OnFavoritoClickListener listener) {
         this.categoriaFavoritos = categoria;
         this.favoritoListener = listener;
@@ -57,12 +55,10 @@ public class AcoesAdapter extends RecyclerView.Adapter<AcoesAdapter.ViewHolder> 
 
     private String simboloDestacado;
 
-    /** Marks the row of this symbol (a search opened the list for it); null clears the mark. */
     public void destacar(String simbolo) {
         this.simboloDestacado = simbolo;
     }
 
-    /** Position of the row with this symbol, or -1. */
     public int posicaoDe(String simbolo) {
         if (simbolo == null) return -1;
         for (int i = 0; i < acoes.size(); i++) {
@@ -92,7 +88,6 @@ public class AcoesAdapter extends RecyclerView.Adapter<AcoesAdapter.ViewHolder> 
         holder.txtNomeAtivo.setText(ticker);
         holder.txtSubtituloAtivo.setText(textoOuPadrao(acao.getName(), "Nome não informado"));
 
-        // No logo: the initials of the symbol (or the old icon when there are none); the logo replaces it when it loads.
         SiglaIcone.aplicar(holder.txtIconAtivo, acao.getStock(), R.drawable.ic_ativo_placeholder);
         SvgLogoLoader.carregar(acao.getLogo(), holder.txtIconAtivo);
 
@@ -135,7 +130,7 @@ public class AcoesAdapter extends RecyclerView.Adapter<AcoesAdapter.ViewHolder> 
                 int posicaoAtual = holder.getBindingAdapterPosition();
                 if (posicaoAtual == RecyclerView.NO_POSITION) return;
                 favoritoListener.onFavoritoClick(acoes.get(posicaoAtual), posicaoAtual);
-                // The cache is updated before the request is sent, so the heart can change at once.
+
                 FavoritoUi.aplicarComAnimacao(holder.btnFavoritoItem,
                         FavoritosCache.contem(acao.getStock(), categoriaFavoritos));
             });

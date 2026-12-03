@@ -33,11 +33,6 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Registers a dividend, JCP or FII income received for an asset the user holds.
- * Quantity and unit price do not apply: only the received amount is sent. The API keeps the
- * position unchanged and credits the amount through the same wallet/balance rules as other operations.
- */
 public class RegistrarDividendoActivity extends AppCompatActivity {
 
     private static final String TAG = "DIVIDENDO";
@@ -96,7 +91,6 @@ public class RegistrarDividendoActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvDividendoNome)).setText(nomeAtivo);
         ((ImageView) findViewById(R.id.btnVoltarDividendo)).setOnClickListener(v -> finish());
 
-        // Entrance and press feedback in the same style as the other new screens.
         AnimacaoUtils.efeitoPressionar(btnConfirmar);
         AnimacaoUtils.efeitoPressionar(chipDividendos);
         AnimacaoUtils.efeitoPressionar(chipJcp);
@@ -108,7 +102,6 @@ public class RegistrarDividendoActivity extends AppCompatActivity {
                 etValor,
                 btnConfirmar);
 
-        // FII income is called "rendimento"; stocks pay dividends or JCP.
         boolean fii = categoria.toLowerCase(Locale.ROOT).contains("fii");
         selecionarTipo(fii ? "Rendimento" : "Dividendos");
 
@@ -162,7 +155,6 @@ public class RegistrarDividendoActivity extends AppCompatActivity {
         return MascaraMonetaria.obterValor(etValor);
     }
 
-    /** Returns the message that blocks the registration, or null when the amount is valid. */
     private String validar(BigDecimal valor) {
         if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             return "Informe o valor recebido.";
@@ -203,7 +195,6 @@ public class RegistrarDividendoActivity extends AppCompatActivity {
         }
 
         if (idCarteiraPadrao > 0) {
-            // The details screen already knows the wallet that holds this asset.
             registrar(valor, idCarteiraPadrao);
             return;
         }
