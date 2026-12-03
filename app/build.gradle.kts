@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+if (file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+} else {
+    logger.warn("FCM desativado no build: coloque google-services.json em app/ para conectar o Firebase.")
+}
+
 android {
     namespace = "com.example.accurancymobileapp"
     compileSdk {
@@ -54,6 +60,8 @@ android {
 
 dependencies {
     implementation("androidx.lifecycle:lifecycle-process:2.11.1")
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-messaging")
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
@@ -61,6 +69,7 @@ dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
+    implementation(libs.firebase.messaging)
     implementation(libs.material)
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
@@ -80,7 +89,6 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation("com.github.bumptech.glide:glide:4.16.0")
-    // Periodic background check that turns new account notifications into phone notifications.
     implementation("androidx.work:work-runtime:2.10.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     implementation("com.caverock:androidsvg-aar:1.4")

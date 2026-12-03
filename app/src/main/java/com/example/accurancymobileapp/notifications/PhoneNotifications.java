@@ -41,6 +41,7 @@ public final class PhoneNotifications {
     private static final String NOW_WORK = "accuracy-notification-check-now";
     private static final String PREFS = "phone_notifications";
     private static final String KEY_LAST_ID = "last_notified_id";
+    private static final String KEY_SHOWN_IDS = "shown_notification_ids";
     private static final String KEY_ASKED = "permission_asked";
     private static final int SUMMARY_ID = 1;
     private static final String GROUP = "accuracy_account";
@@ -77,7 +78,7 @@ public final class PhoneNotifications {
     public static void stop(@NonNull Context context) {
         WorkManager.getInstance(context).cancelUniqueWork(PERIODIC_WORK);
         WorkManager.getInstance(context).cancelUniqueWork(NOW_WORK);
-        prefs(context).edit().remove(KEY_LAST_ID).apply();
+        prefs(context).edit().remove(KEY_LAST_ID).remove(KEY_SHOWN_IDS).apply();
         NotificationManagerCompat.from(context).cancelAll();
     }
 
@@ -132,6 +133,7 @@ public final class PhoneNotifications {
                     .setContentIntent(open);
             try {
                 manager.notify(1000 + n.getId(), builder.build());
+                markAsShown(context, n.getId());
             } catch (SecurityException semPermissao) {
                 return;
             }
@@ -155,6 +157,65 @@ public final class PhoneNotifications {
                 // Permission removed between the two calls.
             }
         }
+    }
+
+    /** Displays a push received through FCM and records its ID to avoid a later WorkManager duplicate. */
+    public static void showPush(@NonNull Context context, String title, String message, String notificationId) {
+        if (!canPost(context)) return;
+        int id;
+        try {
+            id = Integer.parseInt(notificationId == null ? "" : notificationId);
+        } catch (NumberFormatException ignored) {
+            id = (int) (System.currentTimeMillis() & 0x7fffffff);
+        }
+        if (id <= 0) id = (int) (System.currentTimeMillis() & 0x7fffffff);
+        if (wasShown(context, id)) return;
+
+        createChannel(context);
+        Intent intent = new Intent(context, NotificacoesActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent open = PendingIntent.getActivity(context, id, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int color = ContextCompat.getColor(context, R.color.primary_blue);
+        String safeMessage = message == null ? "" : message;
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_accuracy)
+                .setColor(color)
+                .setContentTitle(title == null || title.trim().isEmpty() ? "Aviso do Accurancy" : title)
+                .setContentText(safeMessage)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(safeMessage))
+                .setCategory(NotificationCompat.CATEGORY_STATUS)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setGroup(GROUP)
+                .setAutoCancel(true)
+                .setContentIntent(open);
+        try {
+            NotificationManagerCompat.from(context).notify(1000 + id, builder.build());
+            markAsShown(context, id);
+        } catch (SecurityException ignored) {
+            // The user may revoke notification permission while a message is being delivered.
+        }
+    }
+
+    static boolean wasShown(Context context, int id) {
+        if (id <= 0) return false;
+        return prefs(context).getStringSet(KEY_SHOWN_IDS, java.util.Collections.emptySet())
+                .contains(String.valueOf(id));
+    }
+
+    private static void markAsShown(Context context, int id) {
+        if (id <= 0) return;
+        java.util.Set<String> shown = new java.util.HashSet<>(
+                prefs(context).getStringSet(KEY_SHOWN_IDS, java.util.Collections.emptySet()));
+        shown.add(String.valueOf(id));
+        while (shown.size() > 256) {
+            java.util.Iterator<String> iterator = shown.iterator();
+            if (iterator.hasNext()) {
+                iterator.next();
+                iterator.remove();
+            }
+        }
+        prefs(context).edit().putStringSet(KEY_SHOWN_IDS, shown).apply();
     }
 
     private static SharedPreferences prefs(Context context) {

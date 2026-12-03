@@ -26,6 +26,7 @@ import com.example.accurancymobileapp.fragments.DashboardFragment;
 import com.example.accurancymobileapp.fragments.HistoricFragment;
 import com.example.accurancymobileapp.fragments.ProfileFragment;
 import com.example.accurancymobileapp.notifications.PhoneNotifications;
+import com.example.accurancymobileapp.notifications.FcmTokenManager;
 import com.example.accurancymobileapp.utils.TermsGate;
 import com.example.accurancymobileapp.utils.TutorialPrefs;
 import com.example.accurancymobileapp.utils.TutorialTour;
@@ -52,7 +53,10 @@ public class MainPageActivity extends AppCompatActivity {
     // Android 13+ asks before an app can show notifications on the phone.
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) PhoneNotifications.checkNow(this);
+                if (granted) {
+                    PhoneNotifications.checkNow(this);
+                    FcmTokenManager.syncCurrentToken(this);
+                }
             });
 
     @Override
@@ -77,6 +81,7 @@ public class MainPageActivity extends AppCompatActivity {
         setUpMoreMenu();
         setUpBack();
         PhoneNotifications.start(this);
+        FcmTokenManager.syncCurrentToken(this);
 
         if (savedInstanceState == null) {
             showSection(R.id.nav_home);
