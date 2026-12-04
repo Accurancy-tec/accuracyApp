@@ -128,7 +128,7 @@ O projeto utiliza diferentes tecnologias para desenvolver suas interfaces, estru
 |Tecnologia/Serviço|Utilização|
 |---|---|
 |PHP|Desenvolvimento da API própria|
-|MySQL / MariaDB|Persistência de dados|
+|PostgreSQL/Supabase|Persistência de dados|
 |Supabase|Serviços de banco de dados|
 |JWT|Autenticação e autorização|
 |Retrofit|Comunicação entre aplicativo e API|
